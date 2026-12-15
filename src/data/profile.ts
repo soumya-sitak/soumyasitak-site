@@ -186,6 +186,15 @@ export const profile = {
 
   projects: [
     {
+      title: "Cleen Street (Buildathon)",
+      description:
+        "Civic cleanliness platform built for the TuteDude Buildathon (CityFix) connecting citizens, cleaners, and city admins — Report it, Clean it, Verify it with GPS, before/after photos, and live tracking.",
+      tech: ["React", "Redux Toolkit", "Tailwind CSS", "Node.js", "Express", "SQLite", "JWT"],
+      github: "https://github.com/soumya-sitak/clean-street",
+      blogSlug: "/blog/cleen-street-buildathon",
+      featured: true,
+    },
+    {
       title: "Employee Management System",
       description:
         "Full-stack employee management application with a React frontend, Node.js REST API, and PostgreSQL — packaged with Docker, Kubernetes, Helm, Jenkins CI/CD, and Prometheus/Grafana monitoring.",
