@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+
+const categories = ["Code & Work", "Writing & Media", "Contact"] as const;
+---
+
+<BaseLayout title={`Links — ${profile.name}`} description={`All links for ${profile.name}`}>
+  <h1>All Links</h1>
+  <p class="muted">
+    Everywhere you can find my work, writing, watchlists, and contact info.
+  </p>
+
+  {categories.map((cat) => {
+    const items = profile.links.filter((l) => l.category === cat);
+    if (items.length === 0) return null;
+    return (
+      <section>
+        <h2>{cat}</h2>
+        <div class="post-list">
+          {items.map((link) => (
+            <a
+              class="post-item"
+              href={link.url}
+              target={link.url.startsWith("mailto:") ? undefined : "_blank"}
+              rel={link.url.startsWith("mailto:") ? undefined : "noreferrer"}
+              style="color: inherit; text-decoration: none;"
+            >
+              <div>
+                <strong>{link.label}</strong>
+                {link.note && <div class="muted" style="font-size: 0.9rem;">{link.note}</div>}
+              </div>
+              <span class="muted">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+
+  <section>
+    <h2>On This Site</h2>
+    <div class="pill-row">
+      <a class="btn" href="/">Home</a>
+      <a class="btn" href="/portfolio">Portfolio</a>
+      <a class="btn" href="/resume">Resume</a>
+      <a class="btn" href="/blog">Blog</a>
+    </div>
+  </section>
+</BaseLayout>

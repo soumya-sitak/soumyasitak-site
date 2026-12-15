@@ -1,0 +1,59 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { profile } from "../../data/profile";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog")).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+      nextPost: index > 0 ? posts[index - 1] : null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} — ${profile.name}`} description={post.data.description}>
+  <article>
+    <div style="margin-bottom: 1.5rem;">
+      <a href="/blog" class="muted" style="font-size: 0.9rem;">← Back to all posts</a>
+      <div style="margin-top: 0.9rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+        <span class={`badge badge-${post.data.category.toLowerCase()}`}>
+          {post.data.category}
+        </span>
+        <span class="muted" style="font-size: 0.9rem;">
+          {post.data.pubDate.toISOString().slice(0, 10)}
+        </span>
+      </div>
+      <h1 style="margin-top: 0.5rem;">{post.data.title}</h1>
+      <p class="muted" style="font-size: 1.05rem;">{post.data.description}</p>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 2.5rem 0 1.5rem;" />
+
+    <nav style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+      <div>
+        {prevPost && (
+          <a href={`/blog/${prevPost.id}`}>← Older: {prevPost.data.title}</a>
+        )}
+      </div>
+      <div>
+        {nextPost && (
+          <a href={`/blog/${nextPost.id}`}>Newer: {nextPost.data.title} →</a>
+        )}
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

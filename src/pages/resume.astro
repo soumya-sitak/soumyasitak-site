@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+---
+
+<BaseLayout title={`Resume — ${profile.name}`} description={`Resume of ${profile.name}`}>
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 style="margin-bottom: 0.2rem;">{profile.name}</h1>
+      <p class="muted" style="margin: 0;">{profile.tagline} · {profile.location}</p>
+    </div>
+    <button class="btn btn-primary no-print" type="button" onclick="window.print()">
+      Print / Save PDF
+    </button>
+  </div>
+
+  <p style="margin-top: 1rem;">
+    Email: <a href={`mailto:${profile.email}`}>{profile.email}</a> ·
+    <a href="/portfolio">Portfolio</a> ·
+    <a href="/links">All Links</a>
+  </p>
+
+  <h2>Skills</h2>
+  <div class="pill-row">
+    {profile.skills.map((skill) => (
+      <span class="pill">{skill}</span>
+    ))}
+  </div>
+
+  <h2>Experience</h2>
+  <div class="post-list">
+    {profile.experience.map((exp) => (
+      <article class="card">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+          <h3 style="margin: 0;">{exp.role} — {exp.company}</h3>
+          <span class="muted" style="font-size: 0.9rem;">{exp.period}</span>
+        </div>
+        <ul style="margin: 0.65rem 0 0; padding-left: 1.2rem;">
+          {exp.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  <h2>Selected Projects</h2>
+  <div class="post-list">
+    {profile.projects.map((project) => (
+      <article class="card">
+        <h3>{project.title}</h3>
+        <p class="muted" style="margin: 0.25rem 0 0.5rem;">{project.description}</p>
+        <div class="pill-row">
+          {project.tech.map((t) => (
+            <span class="pill">{t}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2>Education</h2>
+  <div class="post-list">
+    {profile.education.map((edu) => (
+      <article class="card">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+          <h3 style="margin: 0;">{edu.degree}</h3>
+          <span class="muted" style="font-size: 0.9rem;">{edu.period}</span>
+        </div>
+        <p class="muted" style="margin: 0.3rem 0 0;">{edu.school}</p>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

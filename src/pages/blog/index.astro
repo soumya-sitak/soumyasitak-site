@@ -1,0 +1,79 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { profile } from "../../data/profile";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ["All", "Software", "Anime", "Life"];
+---
+
+<BaseLayout title={`Blog — ${profile.name}`} description="Posts on software, anime, and life">
+  <h1>Blog</h1>
+  <p class="muted">
+    Everything I write—software notes, home-server guides, anime thoughts, and personal essays.
+  </p>
+
+  <div class="pill-row" role="tablist" aria-label="Filter posts by category" style="margin: 1.25rem 0;">
+    {categories.map((cat) => (
+      <button
+        type="button"
+        class={`btn filter-btn ${cat === "All" ? "btn-primary" : ""}`}
+        data-category={cat}
+      >
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <div class="post-list" id="blog-list">
+    {posts.map((post) => (
+      <a
+        class="post-item blog-card"
+        data-category={post.data.category}
+        href={`/blog/${post.id}`}
+        style="color: inherit; text-decoration: none;"
+      >
+        <div>
+          <span class={`badge badge-${post.data.category.toLowerCase()}`}>
+            {post.data.category}
+          </span>
+          <strong style="margin-left: 0.5rem;">{post.data.title}</strong>
+          <div class="muted" style="font-size: 0.9rem; margin-top: 0.3rem;">
+            {post.data.description}
+          </div>
+          {post.data.tags.length > 0 && (
+            <div class="pill-row" style="margin-top: 0.5rem;">
+              {post.data.tags.map((tag) => (
+                <span class="pill">#{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+        <span class="muted" style="font-size: 0.85rem; white-space: nowrap;">
+          {post.data.pubDate.toISOString().slice(0, 10)}
+        </span>
+      </a>
+    ))}
+  </div>
+
+  <script is:inline>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".blog-card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.getAttribute("data-category");
+        buttons.forEach((b) => b.classList.remove("btn-primary"));
+        btn.classList.add("btn-primary");
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.style.display = selected === "All" || cat === selected ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</BaseLayout>

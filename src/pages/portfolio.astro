@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+---
+
+<BaseLayout title={`Portfolio — ${profile.name}`} description="Software projects and experiments">
+  <h1>Portfolio</h1>
+  <p class="muted">
+    Software projects, home-lab infrastructure, and tools I've built.
+  </p>
+
+  <div class="grid" style="margin-top: 1.5rem;">
+    {profile.projects.map((project) => (
+      <article class="card">
+        <h3>{project.title}</h3>
+        <p class="muted" style="font-size: 0.95rem;">{project.description}</p>
+        <div class="pill-row">
+          {project.tech.map((t) => (
+            <span class="pill">{t}</span>
+          ))}
+        </div>
+        <div class="pill-row" style="margin-top: 1rem;">
+          {project.github && (
+            <a class="btn" href={project.github} target="_blank" rel="noreferrer">
+              Source Code ↗
+            </a>
+          )}
+          {project.demo && (
+            <a class="btn btn-primary" href={project.demo}>
+              Live Demo
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
