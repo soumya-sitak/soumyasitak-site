@@ -3,10 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile } from "../data/profile";
 ---
 
-<BaseLayout title={`Portfolio — ${profile.name}`} description="Software projects and experiments">
+<BaseLayout title={`Portfolio — ${profile.name}`} description="Software projects and systems work">
   <h1>Portfolio</h1>
   <p class="muted">
-    Software projects, home-lab infrastructure, and tools I've built.
+    Conversational AI integrations, backend APIs, DevOps tooling, and full-stack projects.
   </p>
 
   <div class="grid" style="margin-top: 1.5rem;">
@@ -22,7 +22,12 @@ import { profile } from "../data/profile";
         <div class="pill-row" style="margin-top: 1rem;">
           {project.github && (
             <a class="btn" href={project.github} target="_blank" rel="noreferrer">
-              Source Code ↗
+              GitHub ↗
+            </a>
+          )}
+          {project.blogSlug && (
+            <a class="btn btn-primary" href={project.blogSlug}>
+              Read Write-up
             </a>
           )}
           {project.demo && (

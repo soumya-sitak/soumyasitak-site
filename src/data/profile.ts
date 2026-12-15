@@ -4,14 +4,30 @@ export interface Project {
   tech: string[];
   github?: string;
   demo?: string;
+  blogSlug?: string;
   featured?: boolean;
 }
 
 export interface Experience {
   role: string;
   company: string;
+  type?: string;
+  location?: string;
   period: string;
   highlights: string[];
+}
+
+export interface Education {
+  degree: string;
+  school: string;
+  period: string;
+  grade?: string;
+  details?: string;
+}
+
+export interface SkillGroup {
+  group: string;
+  items: string[];
 }
 
 export interface SocialLink {
@@ -22,107 +38,214 @@ export interface SocialLink {
 }
 
 export const profile = {
-  name: "Soumya Sitak",
+  name: "Soumya Sitak Nayak",
+  shortName: "Soumya",
   handle: "soumyasitak",
-  tagline: "Software Developer, Home-Lab Builder & Anime Enthusiast",
-  bio: "I build web applications, tinker with Linux home servers, and write about software engineering, anime storytelling, and everything I'm learning along the way.",
-  location: "India",
-  email: "hello@soumyasitak.fyi",
+  tagline: "Software Engineer | Conversational AI & API Integrations | Python & GenAI",
+  headline:
+    "I design and ship Conversational AI that goes from intent to a live chatbot — on WhatsApp, RCS, and voice.",
+  aboutParagraphs: [
+    "Over 2+ years I've built end-to-end conversational journeys: Dialogflow and Microsoft Bot Framework, NLP flows (intents, entities, contexts, fallbacks), REST/webhook integrations, and production support across omnichannel platforms.",
+    "I work across the full loop — requirements → flow design → APIs → UAT → deploy → monitor → fix. Comfortable in cloud and ops (AWS, Azure, Kubernetes), debugging voice (SIP, WebRTC, RTP), and keeping bots reliable in production with Kibana, Elasticsearch, and Grafana.",
+    "Day-to-day stack: Node.js, Python, SQL, Linux, Postman, ServiceNow, and Jira. I care about chatbots that don't just demo well — they ship, stay up, and actually help users.",
+  ],
+  bio: "I build practical conversational experiences and connect them to the systems behind them — APIs, webhooks, messaging platforms, and backend services.",
+  location: "Bengaluru, India",
+  email: "soumyasitak.g@gmail.com",
+
+  skillGroups: [
+    {
+      group: "Conversational AI & Messaging",
+      items: [
+        "Dialogflow",
+        "Microsoft Bot Framework",
+        "WhatsApp Business Platform",
+        "RCS",
+        "Voice Bots",
+        "NLP (Intents, Entities, Contexts, Fallbacks)",
+      ],
+    },
+    {
+      group: "Languages & Backend",
+      items: [
+        "Python",
+        "Node.js",
+        "JavaScript",
+        "FastAPI",
+        "Express",
+        "SQL",
+        "Bash",
+        "REST APIs",
+        "Webhooks",
+        "JSON",
+      ],
+    },
+    {
+      group: "Cloud, DevOps & Observability",
+      items: [
+        "AWS",
+        "Azure",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "Jenkins",
+        "Grafana",
+        "Prometheus",
+        "Kibana",
+        "Elasticsearch",
+        "Git",
+      ],
+    },
+    {
+      group: "Voice, Networking & Tooling",
+      items: [
+        "SIP",
+        "WebRTC",
+        "RTP",
+        "Wireshark",
+        "tcpdump",
+        "Postman",
+        "ServiceNow",
+        "Jira",
+      ],
+    },
+    {
+      group: "Data & GenAI",
+      items: ["Ollama", "NumPy", "Pandas", "scikit-learn", "Jupyter"],
+    },
+  ] as SkillGroup[],
 
   skills: [
-    "TypeScript",
-    "JavaScript",
+    "Dialogflow",
+    "Microsoft Bot Framework",
+    "WhatsApp Business Platform",
     "Python",
     "Node.js",
-    "React / Astro",
-    "Docker",
-    "Linux",
-    "PostgreSQL",
-    "Git & CI/CD",
+    "FastAPI",
+    "REST APIs & Webhooks",
+    "SQL",
+    "AWS & Azure",
+    "Docker & Kubernetes",
+    "SIP / WebRTC / RTP",
+    "Kibana / Elasticsearch / Grafana",
   ],
 
   experience: [
     {
-      role: "Software Developer",
-      company: "Your Company / Freelance",
-      period: "2024 – Present",
+      role: "Conversational Platform Developer",
+      company: "OneXtel",
+      type: "Full-time",
+      location: "Bengaluru, Karnataka, India · On-site",
+      period: "Aug 2026 – Present",
       highlights: [
-        "Built and deployed full-stack web applications and REST APIs.",
-        "Containerized services with Docker and automated deployments.",
-        "Improved application performance and reliability.",
+        "Building and integrating conversational AI platforms, omnichannel messaging journeys (WhatsApp, RCS), and backend APIs in production.",
+        "Working across requirements, flow design, webhook integrations, UAT, deployment, and production monitoring.",
       ],
     },
     {
-      role: "Software Engineering Intern",
-      company: "Previous Organization",
-      period: "2023 – 2024",
+      role: "Conversational Platform Developer",
+      company: "Exotel",
+      type: "Full-time",
+      location: "Bengaluru, Karnataka, India · On-site",
+      period: "Jan 2024 – Jul 2026",
       highlights: [
-        "Collaborated on frontend features and backend integrations.",
-        "Wrote unit and integration tests for core workflows.",
+        "Designed, built, and shipped end-to-end chatbot solutions using Dialogflow and Microsoft Bot Framework across WhatsApp, RCS, and voice.",
+        "Built NLP journeys (intents, entities, contexts, fallbacks), REST APIs, and webhook integrations from UAT to live production.",
+        "Integrated Node.js and Python backends, debugged voice stacks (SIP, WebRTC, RTP), and supported cloud/DevOps workflows across AWS, Azure, Kubernetes, and CI/CD.",
+        "Owned production reliability with Kibana, Elasticsearch, and Grafana monitoring, incident handling, RCAs, and release notes.",
+      ],
+    },
+    {
+      role: "Cybersecurity Intern",
+      company: "Nikistian Media Pvt Ltd.",
+      type: "Internship",
+      location: "Remote",
+      period: "Sep 2023 – Nov 2023",
+      highlights: [
+        "Worked on practical cybersecurity concepts, vulnerability identification, security assessment, and defensive security practices.",
       ],
     },
   ] as Experience[],
 
   education: [
     {
-      degree: "B.Tech / B.E. in Computer Science",
-      school: "Your University Name",
-      period: "2020 – 2024",
+      degree: "Bachelor of Technology (B.Tech), Electrical Engineering",
+      school: "Parala Maharaja Engineering College, Berhampur",
+      period: "Jul 2019 – Jul 2023",
+      grade: "8.8 CGPA",
     },
-  ],
+    {
+      degree: "Class 12, Science",
+      school: "Jawahar Navodaya Vidyalaya (JNV)",
+      period: "Feb 2017 – Apr 2018",
+      grade: "83%",
+      details: "Activities and societies: NCC Captain, Football",
+    },
+  ] as Education[],
 
   projects: [
     {
-      title: "Home Server & Self-Hosted Cloud",
+      title: "Employee Management System",
       description:
-        "A Linux-based home server running Docker containers, reverse proxy, and Cloudflare Tunnel for secure remote access.",
-      tech: ["Ubuntu Server", "Docker", "Cloudflare Tunnel", "Nginx"],
-      github: "https://github.com/soumyasitak",
+        "Full-stack employee management application with a React frontend, Node.js REST API, and PostgreSQL — packaged with Docker, Kubernetes, Helm, Jenkins CI/CD, and Prometheus/Grafana monitoring.",
+      tech: ["React", "Node.js", "PostgreSQL", "Docker", "Kubernetes", "Helm", "Jenkins", "Grafana"],
+      github: "https://github.com/soumya-sitak/employee-management-system",
       featured: true,
     },
     {
-      title: "Personal Portfolio & Blog",
+      title: "WhatsApp Ticket Bot",
       description:
-        "This fast, static all-in-one website built with Astro and Markdown, deployed on Cloudflare Pages.",
-      tech: ["Astro", "TypeScript", "Markdown", "Cloudflare Pages"],
-      github: "https://github.com/soumyasitak",
-      demo: "/",
+        "Multi-account WhatsApp group bot that turns /raise issue reports into AI-summarized email tickets. Runs isolated Docker services and sessions per WhatsApp account with attachment support and ticket history.",
+      tech: ["Node.js", "whatsapp-web.js", "Docker Compose", "AI Summarization", "Nodemailer"],
+      github: "https://github.com/soumya-sitak/WhatsApp-ticket-bot",
+      blogSlug: "/blog/whatsapp-ticket-bot",
       featured: true,
     },
     {
-      title: "Anime Watchlist & Tracker CLI",
+      title: "Java-Compatible AES-GCM API",
       description:
-        "A lightweight command-line tool to track seasonal anime episodes and export personal reviews to Markdown.",
-      tech: ["Python", "SQLite", "REST API"],
-      github: "https://github.com/soumyasitak",
+        "FastAPI service that encrypts and decrypts UTF-8 text using an AES-GCM payload format designed to interoperate seamlessly with a Java implementation.",
+      tech: ["Python", "FastAPI", "AES-GCM", "Cryptography", "REST API"],
+      github: "https://github.com/soumya-sitak/java-compatible-aes-gcm-api",
+      featured: true,
+    },
+    {
+      title: "Friend Monitor",
+      description:
+        "Mutual-consent Android and backend project for paired users to share selected live status and telemetry through a self-hosted service.",
+      tech: ["Kotlin", "Jetpack Compose", "Node.js", "PostgreSQL", "WebSockets", "Docker"],
+      github: "https://github.com/soumya-sitak/friend-monitor",
+      featured: false,
+    },
+    {
+      title: "IP Sweep",
+      description:
+        "Lightweight Bash utility that checks a /24 network range for hosts responding to ICMP ping for authorized network diagnostics.",
+      tech: ["Bash", "Linux", "Networking"],
+      github: "https://github.com/soumya-sitak/ip-sweep",
       featured: false,
     },
   ] as Project[],
 
   links: [
     {
-      label: "GitHub",
-      url: "https://github.com/soumyasitak",
+      label: "GitHub (@soumya-sitak)",
+      url: "https://github.com/soumya-sitak",
       category: "Code & Work",
-      note: "Open-source projects & code",
+      note: "Repositories, backend APIs, Docker & automation projects",
     },
     {
-      label: "LinkedIn",
-      url: "https://linkedin.com/in/soumyasitak",
+      label: "LinkedIn (soumyasitak)",
+      url: "https://www.linkedin.com/in/soumyasitak/",
       category: "Code & Work",
-      note: "Work history & professional profile",
-    },
-    {
-      label: "AniList / MyAnimeList",
-      url: "https://anilist.co",
-      category: "Writing & Media",
-      note: "What anime I'm currently watching",
+      note: "Experience, conversational AI work & professional profile",
     },
     {
       label: "Email Me",
-      url: "mailto:hello@soumyasitak.fyi",
+      url: "mailto:soumyasitak.g@gmail.com",
       category: "Contact",
-      note: "Best way to reach me directly",
+      note: "soumyasitak.g@gmail.com",
     },
   ] as SocialLink[],
 };

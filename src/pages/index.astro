@@ -9,13 +9,21 @@ const posts = (await getCollection("blog")).sort(
 const featuredProjects = profile.projects.filter((p) => p.featured);
 ---
 
-<BaseLayout title={`${profile.name} — Portfolio, Resume & Blog`}>
+<BaseLayout title={`${profile.name} — Portfolio, Resume & Blog`} description={profile.tagline}>
   <section>
-    <h1>Hi, I'm {profile.name}.</h1>
-    <p class="muted" style="font-size: 1.08rem; max-width: 640px;">
-      {profile.bio}
+    <h1>Hi, I'm {profile.shortName} 👋</h1>
+    <p style="font-weight: 600; margin: 0 0 0.75rem; color: var(--accent);">
+      {profile.tagline}
     </p>
-    <div class="pill-row" style="margin-top: 1.1rem;">
+    <p style="font-size: 1.06rem; margin-bottom: 0.75rem;">
+      {profile.headline}
+    </p>
+    {profile.aboutParagraphs.map((para) => (
+      <p class="muted" style="font-size: 0.98rem; margin: 0 0 0.7rem;">
+        {para}
+      </p>
+    ))}
+    <div class="pill-row" style="margin-top: 1.25rem;">
       <a class="btn btn-primary" href="/resume">Read Resume</a>
       <a class="btn" href="/portfolio">View Portfolio</a>
       <a class="btn" href="/blog">Read Blog</a>
@@ -24,7 +32,7 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
   </section>
 
   <section>
-    <h2>Featured Software Projects</h2>
+    <h2>Featured Projects</h2>
     <div class="grid">
       {featuredProjects.map((project) => (
         <article class="card">
@@ -39,6 +47,9 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
             {project.github && (
               <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>
             )}
+            {project.blogSlug && (
+              <a href={project.blogSlug}>Read Write-up →</a>
+            )}
             {project.demo && (
               <a href={project.demo}>Live Demo →</a>
             )}
@@ -47,7 +58,7 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
       ))}
     </div>
     <p style="margin-top: 0.9rem;">
-      <a href="/portfolio">See all projects →</a>
+      <a href="/portfolio">See all {profile.projects.length} projects →</a>
     </p>
   </section>
 
