@@ -192,6 +192,27 @@ h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
 .badge-software { background: var(--tag-software); color: var(--tag-software-text); }
 .badge-anime { background: var(--tag-anime); color: var(--tag-anime-text); }
 .badge-life { background: var(--tag-life); color: var(--tag-life-text); }
+.badge-downloads { background: #fef3c7; color: #92400e; }
+.badge-devtools { background: #e0e7ff; color: #3730a3; }
+
+[data-theme="dark"] .badge-downloads { background: #78350f; color: #fde68a; }
+[data-theme="dark"] .badge-devtools { background: #312e81; color: #c7d2fe; }
+
+.search-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
 
 .btn {
   display: inline-flex;
