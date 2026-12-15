@@ -5,36 +5,42 @@ import { profile } from "../data/profile";
 
 <BaseLayout title={`Portfolio — ${profile.name}`} description="Software projects and systems work">
   <h1>Portfolio</h1>
-  <p class="muted">
+  <p class="muted" style="max-width: 65ch;">
     Conversational AI integrations, backend APIs, DevOps tooling, and full-stack projects.
   </p>
 
   <div class="grid" style="margin-top: 1.5rem;">
     {profile.projects.map((project) => (
-      <article class="card">
-        <h3>{project.title}</h3>
-        <p class="muted" style="font-size: 0.95rem;">{project.description}</p>
-        <div class="pill-row">
-          {project.tech.map((t) => (
-            <span class="pill">{t}</span>
-          ))}
+      <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h3>{project.title}</h3>
+          <p class="muted" style="font-size: 0.93rem; margin: 0.35rem 0 0;">
+            {project.description}
+          </p>
         </div>
-        <div class="pill-row" style="margin-top: 1rem;">
-          {project.github && (
-            <a class="btn" href={project.github} target="_blank" rel="noreferrer">
-              GitHub ↗
-            </a>
-          )}
-          {project.blogSlug && (
-            <a class="btn btn-primary" href={project.blogSlug}>
-              Read Write-up
-            </a>
-          )}
-          {project.demo && (
-            <a class="btn btn-primary" href={project.demo}>
-              Live Demo
-            </a>
-          )}
+        <div>
+          <div class="pill-row">
+            {project.tech.map((t) => (
+              <span class="pill">{t}</span>
+            ))}
+          </div>
+          <div class="pill-row" style="margin-top: 1rem;">
+            {project.github && (
+              <a class="btn" href={project.github} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            )}
+            {project.blogSlug && (
+              <a class="btn btn-primary" href={project.blogSlug}>
+                Read Write-up
+              </a>
+            )}
+            {project.demo && (
+              <a class="btn btn-primary" href={project.demo}>
+                Live Demo
+              </a>
+            )}
+          </div>
         </div>
       </article>
     ))}

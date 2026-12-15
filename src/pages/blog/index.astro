@@ -12,11 +12,11 @@ const categories = ["All", "Software", "Anime", "Life"];
 
 <BaseLayout title={`Blog — ${profile.name}`} description="Posts on software, anime, and life">
   <h1>Blog</h1>
-  <p class="muted">
-    Everything I write—software notes, home-server guides, anime thoughts, and personal essays.
+  <p class="muted" style="max-width: 65ch;">
+    Everything I write—software engineering notes, home-server guides, anime thoughts, and personal essays.
   </p>
 
-  <div class="pill-row" role="tablist" aria-label="Filter posts by category" style="margin: 1.25rem 0;">
+  <div class="pill-row" role="tablist" aria-label="Filter posts by category" style="margin: 1.35rem 0;">
     {categories.map((cat) => (
       <button
         type="button"
@@ -36,23 +36,23 @@ const categories = ["All", "Software", "Anime", "Life"];
         href={`/blog/${post.id}`}
         style="color: inherit; text-decoration: none;"
       >
-        <div>
+        <div style="flex: 1; min-width: 240px;">
           <span class={`badge badge-${post.data.category.toLowerCase()}`}>
             {post.data.category}
           </span>
-          <strong style="margin-left: 0.5rem;">{post.data.title}</strong>
+          <strong style="margin-left: 0.55rem;">{post.data.title}</strong>
           <div class="muted" style="font-size: 0.9rem; margin-top: 0.3rem;">
             {post.data.description}
           </div>
           {post.data.tags.length > 0 && (
-            <div class="pill-row" style="margin-top: 0.5rem;">
+            <div class="pill-row" style="margin-top: 0.55rem;">
               {post.data.tags.map((tag) => (
                 <span class="pill">#{tag}</span>
               ))}
             </div>
           )}
         </div>
-        <span class="muted" style="font-size: 0.85rem; white-space: nowrap;">
+        <span class="muted mono" style="font-size: 0.82rem; white-space: nowrap;">
           {post.data.pubDate.toISOString().slice(0, 10)}
         </span>
       </a>

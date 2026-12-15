@@ -23,35 +23,41 @@ const { Content } = await render(post);
 
 <BaseLayout title={`${post.data.title} — ${profile.name}`} description={post.data.description}>
   <article>
-    <div style="margin-bottom: 1.5rem;">
-      <a href="/blog" class="muted" style="font-size: 0.9rem;">← Back to all posts</a>
-      <div style="margin-top: 0.9rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+    <div style="margin-bottom: 1.75rem;">
+      <a href="/blog" class="muted" style="font-size: 0.88rem; font-weight: 500;">← Back to all posts</a>
+      <div style="margin-top: 1rem; display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
         <span class={`badge badge-${post.data.category.toLowerCase()}`}>
           {post.data.category}
         </span>
-        <span class="muted" style="font-size: 0.9rem;">
+        <span class="muted mono" style="font-size: 0.84rem;">
           {post.data.pubDate.toISOString().slice(0, 10)}
         </span>
       </div>
-      <h1 style="margin-top: 0.5rem;">{post.data.title}</h1>
-      <p class="muted" style="font-size: 1.05rem;">{post.data.description}</p>
+      <h1 style="margin-top: 0.65rem;">{post.data.title}</h1>
+      <p class="muted" style="font-size: 1.06rem; max-width: 65ch;">{post.data.description}</p>
     </div>
 
     <div class="prose">
       <Content />
     </div>
 
-    <hr style="border: none; border-top: 1px solid var(--border); margin: 2.5rem 0 1.5rem;" />
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 2.75rem 0 1.5rem;" />
 
-    <nav style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+    <nav class="grid" aria-label="Article navigation">
       <div>
         {prevPost && (
-          <a href={`/blog/${prevPost.id}`}>← Older: {prevPost.data.title}</a>
+          <a class="card" href={`/blog/${prevPost.id}`} style="display: block; color: inherit; text-decoration: none;">
+            <div class="muted" style="font-size: 0.78rem;">← Older post</div>
+            <strong style="display: block; margin-top: 0.25rem;">{prevPost.data.title}</strong>
+          </a>
         )}
       </div>
       <div>
         {nextPost && (
-          <a href={`/blog/${nextPost.id}`}>Newer: {nextPost.data.title} →</a>
+          <a class="card" href={`/blog/${nextPost.id}`} style="display: block; text-align: right; color: inherit; text-decoration: none;">
+            <div class="muted" style="font-size: 0.78rem;">Newer post →</div>
+            <strong style="display: block; margin-top: 0.25rem;">{nextPost.data.title}</strong>
+          </a>
         )}
       </div>
     </nav>

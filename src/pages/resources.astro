@@ -17,12 +17,12 @@ const badgeClass = (cat: string) => {
   title={`Resources — ${profile.name}`}
   description="Curated websites for anime, software, downloads, and developer tools"
 >
-  <h1>Resources & Recommended Sites</h1>
-  <p class="muted">
-    Websites and tools I actually use and recommend—for anime tracking & schedules, open-source software, downloads, and dev workflows.
+  <h1>Resources & Picks</h1>
+  <p class="muted" style="max-width: 65ch;">
+    Websites and tools I actually use and recommend—for anime tracking & schedules, open-source software, utilities, and dev workflows.
   </p>
 
-  <div style="margin: 1.25rem 0 0.75rem;">
+  <div style="margin: 1.35rem 0 0.85rem;">
     <input
       id="resource-search"
       class="search-input"
@@ -32,7 +32,7 @@ const badgeClass = (cat: string) => {
     />
   </div>
 
-  <div class="pill-row" role="tablist" aria-label="Filter resources by category" style="margin-bottom: 1.35rem;">
+  <div class="pill-row" role="tablist" aria-label="Filter resources by category" style="margin-bottom: 1.5rem;">
     {categories.map((cat) => (
       <button
         type="button"
@@ -60,12 +60,12 @@ const badgeClass = (cat: string) => {
             <span class={`badge ${badgeClass(item.category)}`}>{item.category}</span>
             <span class="muted" style="font-size: 0.85rem;">↗</span>
           </div>
-          <h3 style="margin-top: 0.65rem;">{item.name}</h3>
+          <h3 style="margin-top: 0.7rem;">{item.name}</h3>
           <p class="muted" style="font-size: 0.92rem; margin: 0.3rem 0 0;">
             {item.description}
           </p>
         </div>
-        <div class="pill-row" style="margin-top: 0.85rem;">
+        <div class="pill-row" style="margin-top: 0.9rem;">
           {item.tags.map((tag) => (
             <span class="pill">#{tag}</span>
           ))}

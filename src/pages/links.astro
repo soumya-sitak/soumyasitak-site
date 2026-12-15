@@ -8,7 +8,7 @@ const categories = ["Code & Work", "Writing & Media", "Contact"] as const;
 <BaseLayout title={`Links — ${profile.name}`} description={`All links for ${profile.name}`}>
   <h1>All Links</h1>
   <p class="muted">
-    Everywhere you can find my work, writing, watchlists, and contact info.
+    Everywhere you can find my work, writing, projects, and contact info.
   </p>
 
   {categories.map((cat) => {
@@ -28,9 +28,9 @@ const categories = ["Code & Work", "Writing & Media", "Contact"] as const;
             >
               <div>
                 <strong>{link.label}</strong>
-                {link.note && <div class="muted" style="font-size: 0.9rem;">{link.note}</div>}
+                {link.note && <div class="muted" style="font-size: 0.9rem; margin-top: 0.2rem;">{link.note}</div>}
               </div>
-              <span class="muted">↗</span>
+              <span class="muted arrow">↗</span>
             </a>
           ))}
         </div>
@@ -39,7 +39,7 @@ const categories = ["Code & Work", "Writing & Media", "Contact"] as const;
   })}
 
   <section>
-    <h2>On This Site</h2>
+    <h2>Explore This Site</h2>
     <div class="pill-row">
       <a class="btn" href="/">Home</a>
       <a class="btn" href="/portfolio">Portfolio</a>

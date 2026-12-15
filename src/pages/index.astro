@@ -11,80 +11,93 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
 
 <BaseLayout title={`${profile.name} — Portfolio, Resume & Blog`} description={profile.tagline}>
   <section>
-    <h1>Hi, I'm {profile.shortName} 👋</h1>
-    <p style="font-weight: 600; margin: 0 0 0.75rem; color: var(--accent);">
-      {profile.tagline}
-    </p>
-    <p style="font-size: 1.06rem; margin-bottom: 0.75rem;">
+    <div class="hero-badge">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>{profile.location} · Conversational AI & Backend</span>
+    </div>
+
+    <h1>
+      Hi, I'm <span class="gradient-text">{profile.shortName}</span>.
+    </h1>
+
+    <p style="font-size: 1.12rem; font-weight: 500; margin: 0 0 0.85rem; max-width: 68ch;">
       {profile.headline}
     </p>
+
     {profile.aboutParagraphs.map((para) => (
-      <p class="muted" style="font-size: 0.98rem; margin: 0 0 0.7rem;">
+      <p class="muted" style="font-size: 0.96rem; margin: 0 0 0.7rem; max-width: 68ch;">
         {para}
       </p>
     ))}
-    <div class="pill-row" style="margin-top: 1.25rem;">
-      <a class="btn btn-primary" href="/resume">Read Resume</a>
-      <a class="btn" href="/portfolio">View Portfolio</a>
-      <a class="btn" href="/blog">Read Blog</a>
-      <a class="btn" href="/resources">Recommended Sites</a>
-      <a class="btn" href="/links">All Links</a>
+
+    <div class="pill-row" style="margin-top: 1.35rem;">
+      <a class="btn btn-primary" href="/resume">Read Resume →</a>
+      <a class="btn" href="/portfolio">Portfolio</a>
+      <a class="btn" href="/blog">Blog</a>
+      <a class="btn" href="/resources">Resources</a>
+      <a class="btn" href="/links">Links</a>
     </div>
   </section>
 
   <section>
-    <h2>Featured Projects</h2>
+    <div class="section-header">
+      <h2>Featured Projects</h2>
+      <a class="section-link" href="/portfolio">All {profile.projects.length} projects →</a>
+    </div>
     <div class="grid">
       {featuredProjects.map((project) => (
-        <article class="card">
-          <h3>{project.title}</h3>
-          <p class="muted" style="font-size: 0.93rem;">{project.description}</p>
-          <div class="pill-row">
-            {project.tech.map((t) => (
-              <span class="pill">{t}</span>
-            ))}
+        <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3>{project.title}</h3>
+            <p class="muted" style="font-size: 0.92rem; margin: 0.35rem 0 0;">
+              {project.description}
+            </p>
           </div>
-          <div class="pill-row" style="margin-top: 0.9rem;">
-            {project.github && (
-              <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-            )}
-            {project.blogSlug && (
-              <a href={project.blogSlug}>Read Write-up →</a>
-            )}
-            {project.demo && (
-              <a href={project.demo}>Live Demo →</a>
-            )}
+          <div>
+            <div class="pill-row">
+              {project.tech.map((t) => (
+                <span class="pill">{t}</span>
+              ))}
+            </div>
+            <div class="pill-row" style="margin-top: 0.9rem; font-size: 0.88rem; font-weight: 500;">
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+              )}
+              {project.blogSlug && (
+                <a href={project.blogSlug}>Read Write-up →</a>
+              )}
+              {project.demo && (
+                <a href={project.demo}>Live Demo →</a>
+              )}
+            </div>
           </div>
         </article>
       ))}
     </div>
-    <p style="margin-top: 0.9rem;">
-      <a href="/portfolio">See all {profile.projects.length} projects →</a>
-    </p>
   </section>
 
   <section>
-    <h2>Latest Writing (Software, Anime & More)</h2>
+    <div class="section-header">
+      <h2>Latest Writing</h2>
+      <a class="section-link" href="/blog">Browse all posts →</a>
+    </div>
     <div class="post-list">
       {posts.slice(0, 5).map((post) => (
         <a class="post-item" href={`/blog/${post.id}`} style="color: inherit; text-decoration: none;">
-          <div>
+          <div style="flex: 1; min-width: 240px;">
             <span class={`badge badge-${post.data.category.toLowerCase()}`}>
               {post.data.category}
             </span>
-            <strong style="margin-left: 0.5rem;">{post.data.title}</strong>
-            <div class="muted" style="font-size: 0.9rem; margin-top: 0.25rem;">
+            <strong style="margin-left: 0.55rem;">{post.data.title}</strong>
+            <div class="muted" style="font-size: 0.9rem; margin-top: 0.28rem;">
               {post.data.description}
             </div>
           </div>
-          <span class="muted" style="font-size: 0.85rem; white-space: nowrap;">
+          <span class="muted mono" style="font-size: 0.82rem; white-space: nowrap;">
             {post.data.pubDate.toISOString().slice(0, 10)}
           </span>
         </a>
       ))}
     </div>
-    <p style="margin-top: 0.9rem;">
-      <a href="/blog">Browse all posts by topic →</a>
-    </p>
   </section>
 </BaseLayout>

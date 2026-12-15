@@ -4,45 +4,47 @@ import { profile } from "../data/profile";
 ---
 
 <BaseLayout title={`Resume — ${profile.name}`} description={`Resume of ${profile.name}`}>
-  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
     <div>
-      <h1 style="margin-bottom: 0.2rem;">{profile.name}</h1>
-      <p class="muted" style="margin: 0;">{profile.tagline} · {profile.location}</p>
+      <h1 style="margin-bottom: 0.25rem;">{profile.name}</h1>
+      <p class="muted" style="margin: 0; font-size: 0.96rem;">
+        {profile.tagline} · {profile.location}
+      </p>
     </div>
     <button class="btn btn-primary no-print" type="button" onclick="window.print()">
       Print / Save PDF
     </button>
   </div>
 
-  <p style="margin-top: 0.85rem;">
-    Email: <a href={`mailto:${profile.email}`}>{profile.email}</a> ·
-    <a href="https://www.linkedin.com/in/soumyasitak/" target="_blank" rel="noreferrer">LinkedIn</a> ·
-    <a href="https://github.com/soumya-sitak" target="_blank" rel="noreferrer">GitHub</a> ·
-    <a href="/portfolio">Portfolio</a>
-  </p>
+  <div class="pill-row" style="margin-top: 0.9rem; font-size: 0.9rem;">
+    <a class="pill" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <a class="pill" href="https://www.linkedin.com/in/soumyasitak/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    <a class="pill" href="https://github.com/soumya-sitak" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <a class="pill" href="/portfolio">Portfolio</a>
+  </div>
 
-  <p style="margin-top: 0.75rem;">
+  <p style="margin-top: 1.15rem; font-size: 1.02rem; max-width: 68ch;">
     {profile.headline}
   </p>
 
   <h2>Experience</h2>
-  <div class="post-list">
+  <div class="timeline">
     {profile.experience.map((exp) => (
-      <article class="card">
-        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+      <article class="card-static timeline-item">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
           <div>
-            <h3 style="margin: 0;">{exp.role} — {exp.company}</h3>
+            <h3 style="margin: 0;">{exp.role} · <span style="color: var(--accent);">{exp.company}</span></h3>
             {exp.location && (
-              <div class="muted" style="font-size: 0.88rem; margin-top: 0.15rem;">
+              <div class="muted" style="font-size: 0.85rem; margin-top: 0.18rem;">
                 {exp.type ? `${exp.type} · ` : ""}{exp.location}
               </div>
             )}
           </div>
-          <span class="muted" style="font-size: 0.9rem;">{exp.period}</span>
+          <span class="muted mono" style="font-size: 0.83rem;">{exp.period}</span>
         </div>
-        <ul style="margin: 0.65rem 0 0; padding-left: 1.2rem;">
+        <ul style="margin: 0.7rem 0 0; padding-left: 1.2rem; color: var(--text-secondary);">
           {exp.highlights.map((item) => (
-            <li>{item}</li>
+            <li style="margin-bottom: 0.32rem;">{item}</li>
           ))}
         </ul>
       </article>
@@ -50,11 +52,11 @@ import { profile } from "../data/profile";
   </div>
 
   <h2>Technologies & Skills</h2>
-  <div class="post-list">
+  <div class="grid">
     {profile.skillGroups.map((group) => (
-      <div class="card">
-        <strong style="font-size: 0.95rem;">{group.group}</strong>
-        <div class="pill-row" style="margin-top: 0.5rem;">
+      <div class="card-static">
+        <strong style="font-size: 0.92rem;">{group.group}</strong>
+        <div class="pill-row" style="margin-top: 0.55rem;">
           {group.items.map((skill) => (
             <span class="pill">{skill}</span>
           ))}
@@ -66,16 +68,18 @@ import { profile } from "../data/profile";
   <h2>Selected Projects</h2>
   <div class="post-list">
     {profile.projects.map((project) => (
-      <article class="card">
+      <article class="card-static">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;">
           <h3 style="margin: 0;">{project.title}</h3>
           {project.github && (
-            <a href={project.github} target="_blank" rel="noreferrer" style="font-size: 0.85rem;">
+            <a href={project.github} target="_blank" rel="noreferrer" style="font-size: 0.84rem;">
               GitHub ↗
             </a>
           )}
         </div>
-        <p class="muted" style="margin: 0.35rem 0 0.5rem;">{project.description}</p>
+        <p class="muted" style="margin: 0.35rem 0 0.5rem; font-size: 0.93rem;">
+          {project.description}
+        </p>
         <div class="pill-row">
           {project.tech.map((t) => (
             <span class="pill">{t}</span>
@@ -86,18 +90,18 @@ import { profile } from "../data/profile";
   </div>
 
   <h2>Education</h2>
-  <div class="post-list">
+  <div class="timeline">
     {profile.education.map((edu) => (
-      <article class="card">
-        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+      <article class="card-static timeline-item">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
           <h3 style="margin: 0;">{edu.degree}</h3>
-          <span class="muted" style="font-size: 0.9rem;">{edu.period}</span>
+          <span class="muted mono" style="font-size: 0.83rem;">{edu.period}</span>
         </div>
-        <p class="muted" style="margin: 0.3rem 0 0;">
+        <p class="muted" style="margin: 0.3rem 0 0; font-size: 0.93rem;">
           {edu.school}{edu.grade ? ` · Grade: ${edu.grade}` : ""}
         </p>
         {edu.details && (
-          <p class="muted" style="margin: 0.25rem 0 0; font-size: 0.88rem;">
+          <p class="muted" style="margin: 0.22rem 0 0; font-size: 0.86rem;">
             {edu.details}
           </p>
         )}
