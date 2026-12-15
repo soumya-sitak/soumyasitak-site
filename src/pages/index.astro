@@ -7,47 +7,135 @@ const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 const featuredProjects = profile.projects.filter((p) => p.featured);
+
+const highlights = [
+  {
+    value: "2+ Years",
+    label: "Shipping Conversational AI across WhatsApp, RCS & voice",
+  },
+  {
+    value: "Full Loop",
+    label: "Dialogflow & MS Bot Framework → APIs → AWS/K8s → Grafana",
+  },
+  {
+    value: `${profile.projects.length} Builds`,
+    label: "Civic tech, AI WhatsApp bots, FastAPI crypto & full-stack apps",
+  },
+  {
+    value: `${posts.length} Posts`,
+    label: "Write-ups on software engineering, Buildathons & anime",
+  },
+];
+
+const coreStack = [
+  "Dialogflow",
+  "Microsoft Bot Framework",
+  "WhatsApp Business API",
+  "Python",
+  "FastAPI",
+  "Node.js",
+  "SQL",
+  "Docker",
+  "Kubernetes",
+  "AWS & Azure",
+  "SIP / WebRTC / RTP",
+  "Kibana & Grafana",
+];
 ---
 
 <BaseLayout title={`${profile.name} — Portfolio, Resume & Blog`} description={profile.tagline}>
-  <section>
-    <div class="hero-badge">
-      <span class="pulse-dot" aria-hidden="true"></span>
-      <span>{profile.location} · Conversational AI & Backend</span>
+  <!-- Hero Showcase -->
+  <section class="hero-shell">
+    <div class="hero-top">
+      <div class="avatar-ring">
+        <img src={profile.avatar} alt={profile.name} width="96" height="96" />
+      </div>
+      <div style="flex: 1; min-width: 240px;">
+        <div class="hero-badge" style="margin-bottom: 0.65rem;">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>{profile.location} · Conversational AI & Backend</span>
+        </div>
+        <h1 style="margin-bottom: 0.35rem;">
+          Hi, I'm <span class="gradient-text">{profile.shortName}</span> 👋
+        </h1>
+        <p class="muted" style="font-size: 0.96rem; margin: 0; font-style: italic;">
+          {profile.vibeBio}
+        </p>
+      </div>
     </div>
 
-    <h1>
-      Hi, I'm <span class="gradient-text">{profile.shortName}</span>.
-    </h1>
-
-    <p style="font-size: 1.12rem; font-weight: 500; margin: 0 0 0.85rem; max-width: 68ch;">
+    <p style="font-size: 1.12rem; font-weight: 600; margin: 1.35rem 0 0.6rem; max-width: 66ch;">
       {profile.headline}
     </p>
-
-    {profile.aboutParagraphs.map((para) => (
-      <p class="muted" style="font-size: 0.96rem; margin: 0 0 0.7rem; max-width: 68ch;">
-        {para}
-      </p>
-    ))}
+    <p class="muted" style="font-size: 0.96rem; margin: 0; max-width: 68ch;">
+      {profile.aboutParagraphs[0]} {profile.aboutParagraphs[1]}
+    </p>
 
     <div class="pill-row" style="margin-top: 1.35rem;">
       <a class="btn btn-primary" href="/resume">Read Resume →</a>
-      <a class="btn" href="/portfolio">Portfolio</a>
-      <a class="btn" href="/blog">Blog</a>
+      <a class="btn" href="/portfolio">Explore Portfolio</a>
+      <a class="btn" href="/blog">Read Blog</a>
       <a class="btn" href="/resources">Resources</a>
-      <a class="btn" href="/links">Links</a>
+    </div>
+
+    <div class="social-strip">
+      <a class="social-chip" href="https://github.com/soumya-sitak" target="_blank" rel="noreferrer">
+        GitHub ↗
+      </a>
+      <a class="social-chip" href="https://www.linkedin.com/in/soumyasitak/" target="_blank" rel="noreferrer">
+        LinkedIn ↗
+      </a>
+      <a class="social-chip" href="https://x.com/soumyasitak_" target="_blank" rel="noreferrer">
+        X / @soumyasitak_ ↗
+      </a>
+      <a class="social-chip" href="https://instagram.com/soumyasitak_" target="_blank" rel="noreferrer">
+        Instagram ↗
+      </a>
+      <a class="social-chip" href={`mailto:${profile.email}`}>
+        Email
+      </a>
     </div>
   </section>
 
+  <!-- Bento Highlights -->
+  <section class="bento-stats" aria-label="Highlights">
+    {highlights.map((item) => (
+      <div class="stat-card">
+        <div class="stat-value">{item.value}</div>
+        <div class="stat-label">{item.label}</div>
+      </div>
+    ))}
+  </section>
+
+  <!-- Core Stack Strip -->
+  <section style="margin-top: 2rem;">
+    <div class="stack-box">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
+        <strong style="font-size: 0.92rem;">Day-to-Day Engineering Stack</strong>
+        <a class="section-link" href="/resume">Full skills & experience →</a>
+      </div>
+      <div class="pill-row" style="margin-top: 0.7rem;">
+        {coreStack.map((tech) => (
+          <span class="pill">{tech}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
   <section>
     <div class="section-header">
       <h2>Featured Projects</h2>
       <a class="section-link" href="/portfolio">All {profile.projects.length} projects →</a>
     </div>
     <div class="grid">
-      {featuredProjects.map((project) => (
-        <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+      {featuredProjects.map((project, idx) => (
+        <article
+          class="card project-card"
+          style="display: flex; flex-direction: column; justify-content: space-between;"
+        >
           <div>
+            <div class="project-num mono">0{idx + 1}</div>
             <h3>{project.title}</h3>
             <p class="muted" style="font-size: 0.92rem; margin: 0.35rem 0 0;">
               {project.description}
@@ -55,11 +143,11 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
           </div>
           <div>
             <div class="pill-row">
-              {project.tech.map((t) => (
+              {project.tech.slice(0, 5).map((t) => (
                 <span class="pill">{t}</span>
               ))}
             </div>
-            <div class="pill-row" style="margin-top: 0.9rem; font-size: 0.88rem; font-weight: 500;">
+            <div class="pill-row" style="margin-top: 0.95rem; font-size: 0.88rem; font-weight: 550;">
               {project.github && (
                 <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>
               )}
@@ -76,10 +164,11 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
     </div>
   </section>
 
+  <!-- Latest Writing -->
   <section>
     <div class="section-header">
       <h2>Latest Writing</h2>
-      <a class="section-link" href="/blog">Browse all posts →</a>
+      <a class="section-link" href="/blog">All {posts.length} posts →</a>
     </div>
     <div class="post-list">
       {posts.slice(0, 5).map((post) => (
@@ -98,6 +187,20 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
           </span>
         </a>
       ))}
+    </div>
+  </section>
+
+  <!-- Bottom CTA Strip -->
+  <section class="cta-banner">
+    <div>
+      <strong style="font-size: 1.02rem;">Looking for tools, anime sites, or ways to connect?</strong>
+      <p class="muted" style="margin: 0.25rem 0 0; font-size: 0.9rem;">
+        Browse my curated directory of software & anime resources, or jump straight to my links.
+      </p>
+    </div>
+    <div class="pill-row" style="margin-top: 0;">
+      <a class="btn btn-primary" href="/resources">Open Resources →</a>
+      <a class="btn" href="/links">All Links</a>
     </div>
   </section>
 </BaseLayout>

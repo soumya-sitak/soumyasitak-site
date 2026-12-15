@@ -41,6 +41,9 @@ export const profile = {
   name: "Soumya Sitak Nayak",
   shortName: "Soumya",
   handle: "soumyasitak",
+  avatar: "/avatar.jpg",
+  vibeBio:
+    "Cyber sentinel by day, anime aficionado by night — a passionate explorer of digital realms and animated wonders.",
   tagline: "Software Engineer | Conversational AI & API Integrations | Python & GenAI",
   headline:
     "I design and ship Conversational AI that goes from intent to a live chatbot — on WhatsApp, RCS, and voice.",
@@ -249,6 +252,18 @@ export const profile = {
       url: "https://www.linkedin.com/in/soumyasitak/",
       category: "Code & Work",
       note: "Experience, conversational AI work & professional profile",
+    },
+    {
+      label: "X / Twitter (@soumyasitak_)",
+      url: "https://x.com/soumyasitak_",
+      category: "Writing & Media",
+      note: "Quick thoughts on tech, builds & anime",
+    },
+    {
+      label: "Instagram (@soumyasitak_)",
+      url: "https://instagram.com/soumyasitak_",
+      category: "Writing & Media",
+      note: "Personal updates & snapshots",
     },
     {
       label: "Email Me",
