@@ -130,7 +130,13 @@ const coreStack = [
                 <a href={project.blogSlug}>Read write-up</a>
               )}
               {project.demo && (
-                <a href={project.demo}>Live demo</a>
+                <a
+                  href={project.demo}
+                  target={project.demo.startsWith("http") ? "_blank" : undefined}
+                  rel={project.demo.startsWith("http") ? "noreferrer" : undefined}
+                >
+                  Live demo ↗
+                </a>
               )}
             </div>
           </div>

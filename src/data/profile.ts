@@ -194,6 +194,7 @@ export const profile = {
         "Civic cleanliness platform built for the TuteDude Buildathon (CityFix) connecting citizens, cleaners, and city admins — Report it, Clean it, Verify it with GPS, before/after photos, and live tracking.",
       tech: ["React", "Redux Toolkit", "Tailwind CSS", "Node.js", "Express", "SQLite", "JWT"],
       github: "https://github.com/soumya-sitak/clean-street",
+      demo: "https://cleanstreet.soumyasitak.dev",
       blogSlug: "/blog/cleen-street-buildathon",
       featured: true,
     },
