@@ -36,8 +36,13 @@ import { profile } from "../data/profile";
               </a>
             )}
             {project.demo && (
-              <a class="btn btn-primary" href={project.demo}>
-                Live Demo
+              <a
+                class="btn btn-primary"
+                href={project.demo}
+                target={project.demo.startsWith("http") ? "_blank" : undefined}
+                rel={project.demo.startsWith("http") ? "noreferrer" : undefined}
+              >
+                Live Demo ↗
               </a>
             )}
           </div>
