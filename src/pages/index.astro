@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile } from "../data/profile";
+import HeroChat from "../components/HeroChat.astro";
 
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -75,20 +76,7 @@ const coreStack = [
       </div>
     </div>
 
-    <figure class="chat" style="margin: 0;" aria-label="Example of a chatbot conversation">
-      <div class="chat-head">
-        <span class="dot" aria-hidden="true"></span>
-        <span>Order support bot</span>
-        <small>WhatsApp</small>
-      </div>
-      <div class="chat-body">
-        <div class="msg msg-out">Where is my order?</div>
-        <div class="msg msg-in">Found it. Order #4821 ships today. Want a tracking link?</div>
-        <div class="msg msg-out">Yes please</div>
-        <div class="msg msg-in">Sent. Anything else I can help with?</div>
-      </div>
-      <figcaption class="chat-foot">Illustrative flow: intent, entity, webhook lookup, reply.</figcaption>
-    </figure>
+    <HeroChat posts={posts.map((p) => ({ title: p.data.title, href: `/blog/${p.id}` }))} />
   </section>
 
   <section class="bento-stats" aria-label="Highlights">
@@ -119,7 +107,7 @@ const coreStack = [
       <h2>Featured projects</h2>
       <a class="section-link" href="/portfolio">All {profile.projects.length} projects</a>
     </div>
-    <div class="grid">
+    <div class="bento-grid">
       {featuredProjects.map((project) => (
         <article class="card project-card">
           <div>

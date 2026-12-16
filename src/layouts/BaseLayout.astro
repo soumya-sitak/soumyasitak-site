@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { profile } from "../data/profile";
+import CommandPalette from "../components/CommandPalette.astro";
 
 interface Props {
   title?: string;
@@ -63,6 +64,7 @@ const navItems = [
               </a>
             );
           })}
+          <button class="theme-btn" type="button" data-cmdk-open aria-label="Open command menu">Search<span class="kbd">Ctrl K</span></button>
           <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle dark mode">
             Theme
           </button>
@@ -88,6 +90,18 @@ const navItems = [
         </span>
       </div>
     </footer>
+
+    <CommandPalette />
+
+    <script is:inline>
+      document.addEventListener("pointermove", (e) => {
+        const el = e.target instanceof Element ? e.target.closest(".card, .post-item") : null;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", e.clientX - r.left + "px");
+        el.style.setProperty("--my", e.clientY - r.top + "px");
+      });
+    </script>
 
     <script is:inline>
       const btn = document.getElementById("theme-toggle");
