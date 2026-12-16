@@ -1,0 +1,354 @@
+---
+import { profile } from "../data/profile";
+
+interface Props {
+  posts: { title: string; href: string }[];
+}
+
+const { posts } = Astro.props;
+
+const knowledge = {
+  shortName: profile.shortName,
+  email: profile.email,
+  location: profile.location,
+  headline: profile.headline,
+  bio: profile.bio,
+  intro: profile.aboutParagraphs[0],
+  skills: profile.skillGroups.map((g) => ({ group: g.group, items: g.items.slice(0, 5) })),
+  experience: profile.experience.map((e) => ({ role: e.role, company: e.company, period: e.period })),
+  education: profile.education.map((e) => ({
+    degree: e.degree,
+    school: e.school,
+    grade: e.grade ?? "",
+  })),
+  projects: profile.projects.map((p) => ({
+    title: p.title,
+    description: p.description,
+    github: p.github ?? "",
+    write: p.blogSlug ?? "",
+    featured: Boolean(p.featured),
+  })),
+  links: profile.links.map((l) => ({ label: l.label, url: l.url })),
+  posts,
+};
+
+const json = JSON.stringify(knowledge).replace(/</g, "\\u003c");
+const suggestions = ["What have you built?", "Skills", "Experience", "Resume", "Contact"];
+---
+
+<figure class="chat" id="hero-chat" style="margin: 0;" aria-label="Chat with the portfolio bot">
+  <div class="chat-head">
+    <span class="dot" aria-hidden="true"></span>
+    <span>Portfolio bot</span>
+    <small>Online</small>
+  </div>
+
+  <div class="chat-body" role="log" aria-live="polite" aria-label="Conversation">
+    <noscript>
+      <div class="msg msg-in">This chat needs JavaScript. Use the menu to browse the portfolio, resume and blog.</div>
+    </noscript>
+  </div>
+
+  <div class="chat-chips" aria-label="Suggested questions">
+    {suggestions.map((q) => (
+      <button type="button" class="chip" data-q={q}>{q}</button>
+    ))}
+  </div>
+
+  <form class="chat-form" autocomplete="off">
+    <label class="sr-only" for="chat-input">Ask a question</label>
+    <input
+      id="chat-input"
+      class="chat-input"
+      type="text"
+      name="q"
+      maxlength="200"
+      placeholder="Ask me anything"
+    />
+    <button class="chat-send" type="submit" aria-label="Send message">↑</button>
+  </form>
+
+  <figcaption class="chat-foot">Scripted bot. Replies come from the content on this site.</figcaption>
+</figure>
+
+<script type="application/json" id="chat-data" set:html={json} />
+
+<script>
+  (function () {
+    const root = document.getElementById("hero-chat");
+    const dataEl = document.getElementById("chat-data");
+    if (!root || !dataEl) return;
+
+    const data = JSON.parse(dataEl.textContent || "{}");
+    const log = root.querySelector(".chat-body");
+    const form = root.querySelector(".chat-form");
+    const input = root.querySelector(".chat-input");
+    if (!log || !form || !input) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, reduce ? 0 : ms));
+    let queue = Promise.resolve();
+
+    const scrollDown = () => {
+      log.scrollTo({ top: log.scrollHeight, behavior: reduce ? "auto" : "smooth" });
+    };
+
+    const addMsg = (kind, text) => {
+      const el = document.createElement("div");
+      el.className = "msg " + (kind === "out" ? "msg-out" : "msg-in");
+      el.textContent = text;
+      log.appendChild(el);
+      scrollDown();
+      return el;
+    };
+
+    const addTyping = () => {
+      const el = document.createElement("div");
+      el.className = "msg msg-in typing";
+      el.setAttribute("aria-label", "Bot is typing");
+      el.innerHTML = "<i></i><i></i><i></i>";
+      log.appendChild(el);
+      scrollDown();
+      return el;
+    };
+
+    const makeLink = (l) => {
+      if (l.copy) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "attach-link";
+        btn.textContent = l.label;
+        btn.addEventListener("click", () => {
+          const done = () => {
+            btn.textContent = "Copied";
+            setTimeout(() => (btn.textContent = l.label), 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(l.copy).then(done, () => (btn.textContent = l.copy));
+          } else {
+            btn.textContent = l.copy;
+          }
+        });
+        return btn;
+      }
+      const a = document.createElement("a");
+      a.className = "attach-link";
+      a.href = l.href;
+      a.textContent = l.label;
+      if (/^https?:/.test(l.href)) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      return a;
+    };
+
+    const addAttach = (r) => {
+      const wrap = document.createElement("div");
+      wrap.className = "attach";
+
+      (r.cards || []).forEach((c) => {
+        const card = document.createElement("div");
+        card.className = "attach-card";
+        const title = document.createElement("strong");
+        title.textContent = c.title;
+        const desc = document.createElement("p");
+        desc.textContent = c.desc;
+        const links = document.createElement("div");
+        links.className = "attach-links";
+        c.links.forEach((l) => links.appendChild(makeLink(l)));
+        card.append(title, desc, links);
+        wrap.appendChild(card);
+      });
+
+      if (r.links && r.links.length) {
+        const links = document.createElement("div");
+        links.className = "attach-links";
+        r.links.forEach((l) => links.appendChild(makeLink(l)));
+        wrap.appendChild(links);
+      }
+
+      log.appendChild(wrap);
+      scrollDown();
+    };
+
+    const bot = async (r) => {
+      const typing = addTyping();
+      await wait(450 + Math.min(r.text.length * 7, 600));
+      typing.remove();
+      addMsg("in", r.text);
+      if ((r.cards && r.cards.length) || (r.links && r.links.length)) {
+        await wait(200);
+        addAttach(r);
+      }
+    };
+
+    const short = (d) => d.split(/ — |\. /)[0].replace(/\.$/, "") + ".";
+
+    const projectCard = (p) => {
+      const links = [];
+      if (p.github) links.push({ label: "GitHub", href: p.github });
+      if (p.write) links.push({ label: "Write-up", href: p.write });
+      return { title: p.title, desc: short(p.description), links };
+    };
+
+    const findProject = (key) =>
+      data.projects.find((p) => p.title.toLowerCase().includes(key));
+
+    const link = (label) => data.links.find((l) => l.label.toLowerCase().startsWith(label));
+
+    const specificProjects = [
+      { re: /cleen|clean street|buildathon|civic|cityfix/, key: "cleen" },
+      { re: /employee/, key: "employee" },
+      { re: /ticket|raise/, key: "whatsapp ticket" },
+      { re: /\baes\b|gcm|encrypt|decrypt|crypto/, key: "java-compatible" },
+      { re: /friend|monitor|kotlin|android/, key: "friend monitor" },
+      { re: /ip sweep|sweep|icmp|\bping\b/, key: "ip sweep" },
+    ];
+
+    const understand = (raw) => {
+      const t = raw.toLowerCase().trim();
+      const words = t.split(/\s+/).length;
+
+      if (/^(hi|hello|hey|yo|hola|namaste)\b/.test(t) && words <= 3) {
+        return {
+          text: "Hey! I'm the portfolio bot for " + data.shortName + ". Ask about his projects, skills, experience or how to reach him.",
+        };
+      }
+      if (/\b(thanks|thank you|thx|cheers)\b/.test(t)) return { text: "Anytime." };
+      if (/\b(bye|goodbye|see you)\b/.test(t)) return { text: "See you around. The resume and projects pages are in the menu whenever you want them." };
+      if (/\bhelp\b|what can you|options|menu/.test(t)) {
+        return { text: "You can ask about projects, skills, experience, education, the resume, blog posts or contact details." };
+      }
+      if (/resume|\bcv\b|download/.test(t)) {
+        return {
+          text: "Here's the full resume. You can print it or save it as a PDF from that page.",
+          links: [{ label: "Open resume", href: "/resume" }],
+        };
+      }
+
+      for (const sp of specificProjects) {
+        if (sp.re.test(t)) {
+          const p = findProject(sp.key);
+          if (p) return { text: "Here's that one.", cards: [projectCard(p)] };
+        }
+      }
+
+      if (/project|\bbuilt\b|\bbuild\b|\bmade\b|worked on|portfolio|demo|github|code/.test(t)) {
+        const featured = data.projects.filter((p) => p.featured);
+        return {
+          text: "These are the featured builds. There are " + data.projects.length + " in total.",
+          cards: featured.map(projectCard),
+          links: [{ label: "All projects", href: "/portfolio" }],
+        };
+      }
+
+      if (/skill|stack|tech|tool|language|python|node|dialogflow|\baws\b|azure|kubernetes|docker|sql|fastapi/.test(t)) {
+        return {
+          text: data.skills.map((g) => g.group + ": " + g.items.join(", ")).join("\n"),
+          links: [{ label: "Full skills", href: "/resume" }],
+        };
+      }
+
+      if (/experience|\bjob\b|company|career|exotel|onextel|intern|employer|currently|\brole\b|where.*work/.test(t)) {
+        return {
+          text: data.experience.map((e) => e.role + ", " + e.company + " (" + e.period + ")").join("\n"),
+          links: [{ label: "Full experience", href: "/resume" }],
+        };
+      }
+
+      if (/education|college|degree|study|studied|b\.?tech|school|cgpa|university/.test(t)) {
+        return {
+          text: data.education
+            .map((e) => e.degree + ", " + e.school + (e.grade ? " (" + e.grade + ")" : ""))
+            .join("\n"),
+        };
+      }
+
+      if (/available|availability|\bhire\b|hiring|open to/.test(t)) {
+        return {
+          text: "I can't speak for his availability, but email or LinkedIn is the quickest way to ask.",
+          links: [
+            { label: "Copy email", copy: data.email },
+            ...(link("linkedin") ? [{ label: "LinkedIn", href: link("linkedin").url }] : []),
+          ],
+        };
+      }
+
+      if (/contact|email|reach|connect|linkedin|twitter|instagram|\bx\b/.test(t)) {
+        const links = [
+          { label: "Copy email", copy: data.email },
+          { label: "Email", href: "mailto:" + data.email },
+        ];
+        if (link("linkedin")) links.push({ label: "LinkedIn", href: link("linkedin").url });
+        if (link("github")) links.push({ label: "GitHub", href: link("github").url });
+        return { text: "The best way to reach " + data.shortName + " is email: " + data.email, links };
+      }
+
+      if (/blog|writing|\bwrite\b|\bpost|article/.test(t)) {
+        return {
+          text: "Latest posts:",
+          links: data.posts.slice(0, 3).map((p) => ({ label: p.title, href: p.href })),
+        };
+      }
+
+      if (/location|based|\blive\b|bengaluru|bangalore|city/.test(t)) {
+        return { text: "He's based in " + data.location + "." };
+      }
+
+      if (/anime|manga/.test(t)) {
+        return {
+          text: "He's into anime as well. There's a blog post on slow-burn storytelling, and a resources page with the sites he uses.",
+          links: [
+            { label: "Blog", href: "/blog" },
+            { label: "Resources", href: "/resources" },
+          ],
+        };
+      }
+
+      if (/conversational|chatbot|\bbots?\b|\brcs\b|voice|whatsapp|\bai\b|genai/.test(t)) {
+        return {
+          text: data.intro,
+          links: [
+            { label: "Projects", href: "/portfolio" },
+            { label: "Resume", href: "/resume" },
+          ],
+        };
+      }
+
+      if (/who are|about|introduce|yourself|tell me/.test(t)) {
+        return {
+          text: data.headline + "\n\n" + data.bio,
+          links: [
+            { label: "Resume", href: "/resume" },
+            { label: "Projects", href: "/portfolio" },
+          ],
+        };
+      }
+
+      return {
+        text: "I'm a small scripted bot, so I might have missed that. Try asking about projects, skills, experience, the resume or contact.",
+      };
+    };
+
+    const send = (raw) => {
+      const text = raw.trim();
+      if (!text) return;
+      addMsg("out", text);
+      input.value = "";
+      queue = queue.then(() => bot(understand(text)));
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      send(input.value);
+    });
+
+    root.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => send(chip.getAttribute("data-q") || ""));
+    });
+
+    queue = wait(500)
+      .then(() => bot({ text: "Hi, I'm the portfolio bot for " + data.shortName + "." }))
+      .then(() => bot({ text: "Ask about his projects, skills or experience, or tap a suggestion below." }));
+  })();
+</script>
