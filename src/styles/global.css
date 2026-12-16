@@ -421,6 +421,12 @@ h3 {
   opacity: 0.9;
 }
 
+.btn.btn-sm {
+  padding: 0.4rem 0.78rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
 /* Lists */
 .post-list {
   display: flex;

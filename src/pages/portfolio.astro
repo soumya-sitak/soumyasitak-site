@@ -24,20 +24,20 @@ import { profile } from "../data/profile";
               <span class="pill">{t}</span>
             ))}
           </div>
-          <div class="pill-row" style="margin-top: 1rem;">
+          <div class="pill-row" style="margin-top: 1rem; gap: 0.4rem; flex-wrap: nowrap;">
             {project.github && (
-              <a class="btn" href={project.github} target="_blank" rel="noreferrer">
+              <a class="btn btn-sm" href={project.github} target="_blank" rel="noreferrer">
                 GitHub ↗
               </a>
             )}
             {project.blogSlug && (
-              <a class="btn btn-primary" href={project.blogSlug}>
-                Read Write-up
+              <a class="btn btn-sm btn-primary" href={project.blogSlug}>
+                Write-up
               </a>
             )}
             {project.demo && (
               <a
-                class="btn btn-primary"
+                class="btn btn-sm btn-primary"
                 href={project.demo}
                 target={project.demo.startsWith("http") ? "_blank" : undefined}
                 rel={project.demo.startsWith("http") ? "noreferrer" : undefined}
