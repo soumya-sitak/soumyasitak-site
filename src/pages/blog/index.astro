@@ -34,8 +34,13 @@ const categories = ["All", "Software", "Anime", "Life"];
         class="post-item blog-card"
         data-category={post.data.category}
         href={`/blog/${post.id}`}
-        style="color: inherit; text-decoration: none;"
+        style="color: inherit; text-decoration: none; align-items: center;"
       >
+        {post.data.cover && (
+          <div class="post-thumb">
+            <img src={post.data.cover} alt={post.data.title} loading="lazy" />
+          </div>
+        )}
         <div style="flex: 1; min-width: 240px;">
           <span class={`badge badge-${post.data.category.toLowerCase()}`}>
             {post.data.category}

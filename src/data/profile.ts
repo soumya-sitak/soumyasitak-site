@@ -5,6 +5,7 @@ export interface Project {
   github?: string;
   demo?: string;
   blogSlug?: string;
+  cover?: string;
   featured?: boolean;
 }
 
@@ -196,6 +197,7 @@ export const profile = {
       github: "https://github.com/soumya-sitak/clean-street",
       demo: "https://cleanstreet.soumyasitak.dev",
       blogSlug: "/blog/cleen-street-buildathon",
+      cover: "/images/blog-cleen-street.svg",
       featured: true,
     },
     {
@@ -204,6 +206,7 @@ export const profile = {
         "Full-stack employee management application with a React frontend, Node.js REST API, and PostgreSQL — packaged with Docker, Kubernetes, Helm, Jenkins CI/CD, and Prometheus/Grafana monitoring.",
       tech: ["React", "Node.js", "PostgreSQL", "Docker", "Kubernetes", "Helm", "Jenkins", "Grafana"],
       github: "https://github.com/soumya-sitak/employee-management-system",
+      cover: "/images/project-ems.svg",
       featured: true,
     },
     {
@@ -213,6 +216,7 @@ export const profile = {
       tech: ["Node.js", "whatsapp-web.js", "Docker Compose", "AI Summarization", "Nodemailer"],
       github: "https://github.com/soumya-sitak/WhatsApp-ticket-bot",
       blogSlug: "/blog/whatsapp-ticket-bot",
+      cover: "/images/blog-whatsapp-bot.svg",
       featured: true,
     },
     {
@@ -221,6 +225,7 @@ export const profile = {
         "FastAPI service that encrypts and decrypts UTF-8 text using an AES-GCM payload format designed to interoperate seamlessly with a Java implementation.",
       tech: ["Python", "FastAPI", "AES-GCM", "Cryptography", "REST API"],
       github: "https://github.com/soumya-sitak/java-compatible-aes-gcm-api",
+      cover: "/images/project-aes.svg",
       featured: true,
     },
     {

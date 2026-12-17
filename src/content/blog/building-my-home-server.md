@@ -4,6 +4,7 @@ description: "Notes on setting up Ubuntu Server, Docker, SSH keys, and exposing 
 pubDate: 2026-12-10
 category: "Software"
 tags: ["linux", "docker", "homelab"]
+cover: "/images/blog-home-server.svg"
 ---
 
 Building a home server is one of the best ways to learn networking, Linux, and deployment without paying monthly cloud bills.

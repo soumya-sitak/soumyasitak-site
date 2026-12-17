@@ -37,6 +37,12 @@ const { Content } = await render(post);
       <p class="muted" style="font-size: 1.06rem; max-width: 65ch;">{post.data.description}</p>
     </div>
 
+    {post.data.cover && (
+      <figure class="post-hero-cover">
+        <img src={post.data.cover} alt={post.data.title} loading="eager" />
+      </figure>
+    )}
+
     <div class="prose">
       <Content />
     </div>

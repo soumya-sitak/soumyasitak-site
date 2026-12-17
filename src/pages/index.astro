@@ -111,6 +111,11 @@ const coreStack = [
       {featuredProjects.map((project) => (
         <article class="card project-card">
           <div>
+            {project.cover && (
+              <div class="project-thumb">
+                <img src={project.cover} alt={project.title} loading="lazy" />
+              </div>
+            )}
             <h3>{project.title}</h3>
             <p class="muted" style="font-size: 0.92rem; margin: 0.35rem 0 0;">
               {project.description}
@@ -152,7 +157,12 @@ const coreStack = [
     </div>
     <div class="post-list">
       {posts.slice(0, 5).map((post) => (
-        <a class="post-item" href={`/blog/${post.id}`} style="color: inherit; text-decoration: none;">
+        <a class="post-item" href={`/blog/${post.id}`} style="color: inherit; text-decoration: none; align-items: center;">
+          {post.data.cover && (
+            <div class="post-thumb">
+              <img src={post.data.cover} alt={post.data.title} loading="lazy" />
+            </div>
+          )}
           <div style="flex: 1; min-width: min(100%, 240px);">
             <span class={`badge badge-${post.data.category.toLowerCase()}`}>
               {post.data.category}

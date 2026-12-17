@@ -4,6 +4,7 @@ description: "How I built WhatsApp Ticket Bot using Node.js, AI summarization, a
 pubDate: 2026-12-15
 category: "Software"
 tags: ["nodejs", "whatsapp", "ai", "docker", "automation"]
+cover: "/images/blog-whatsapp-bot.svg"
 ---
 
 If your team or customers report issues in WhatsApp groups, you already know the problem: bug reports get buried under *"ok"*, *"thanks"*, and unrelated chatter, screenshots lack context, and someone has to manually copy-paste everything into an email or ticketing tool.

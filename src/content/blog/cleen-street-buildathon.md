@@ -4,6 +4,7 @@ description: "How I built Cleen Street for the TuteDude Buildathon (CityFix) —
 pubDate: 2026-12-15
 category: "Software"
 tags: ["buildathon", "react", "nodejs", "sqlite", "civic-tech"]
+cover: "/images/blog-cleen-street.svg"
 ---
 
 I recently participated in my **very first Buildathon**—the **TuteDude Buildathon** under the **CityFix ("Building better cities")** problem statement—and built **[Cleen Street](https://github.com/soumya-sitak/clean-street)**.
