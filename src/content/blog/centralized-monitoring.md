@@ -4,7 +4,7 @@ description: "How I built a centralized, lightweight monitoring system for all m
 pubDate: 2026-12-17
 category: "Software"
 tags: ["devops", "self-hosted", "docker", "oracle-cloud", "cloudflare-tunnel", "sysadmin"]
-cover: "/images/blog-monitoring-system.svg"
+cover: "/images/blog-monitoring.png"
 ---
 
 When running side projects, personal APIs, and home-server experiments across different environments, monitoring usually becomes an afterthought until something silently crashes at 2 AM.
