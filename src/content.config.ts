@@ -10,6 +10,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     category: z.enum(["Software", "Anime", "Life"]),
     tags: z.array(z.string()).default([]),
+    cover: z.string().optional(),
   }),
 });
 

@@ -4,6 +4,7 @@ description: "How I set up Technitium DNS with DNS-over-TLS and DNS-over-HTTPS o
 pubDate: 2026-12-17
 category: "Software"
 tags: ["dns", "technitium", "oracle-cloud", "linux", "self-hosted", "privacy"]
+cover: "/images/blog-technitium-dns.jpg"
 ---
 
 Instead of relying on third-party DNS providers or paying monthly fees for managed ad-blocking DNS, I spun up my own private, encrypted DNS server at `dns.soumyasitak.dev`—running for **\$0/month** on Oracle Cloud's Always Free tier.

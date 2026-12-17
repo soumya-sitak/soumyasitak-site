@@ -4,6 +4,7 @@ description: "Thoughts on pacing, character growth, and why quiet episodes matte
 pubDate: 2026-12-12
 category: "Anime"
 tags: ["anime", "storytelling", "review"]
+cover: "/images/blog-anime-storytelling.jpg"
 ---
 
 Some of the most memorable moments in anime aren't the big final battles—they're the quiet conversations between arcs that make you care about the characters in the first place.
