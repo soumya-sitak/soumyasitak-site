@@ -230,15 +230,6 @@ export const profile = {
       featured: true,
     },
     {
-      title: "Java-Compatible AES-GCM API",
-      description:
-        "FastAPI service that encrypts and decrypts UTF-8 text using an AES-GCM payload format designed to interoperate seamlessly with a Java implementation.",
-      tech: ["Python", "FastAPI", "AES-GCM", "Cryptography", "REST API"],
-      github: "https://github.com/soumya-sitak/java-compatible-aes-gcm-api",
-      cover: "/images/project-aes.svg",
-      featured: true,
-    },
-    {
       title: "Friend Monitor",
       description:
         "Mutual-consent Android and backend project for paired users to share selected live status and telemetry through a self-hosted service.",
