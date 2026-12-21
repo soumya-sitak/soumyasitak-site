@@ -225,6 +225,7 @@ export const profile = {
         "Multi-account WhatsApp group bot that turns /raise issue reports into AI-summarized email tickets. Runs isolated Docker services and sessions per WhatsApp account with attachment support and ticket history.",
       tech: ["Node.js", "whatsapp-web.js", "Docker Compose", "AI Summarization", "Nodemailer"],
       github: "https://github.com/soumya-sitak/WhatsApp-ticket-bot",
+      demo: "https://whatsappticket.soumyasitak.dev",
       blogSlug: "/blog/whatsapp-ticket-bot",
       cover: "/images/blog-whatsapp-bot.svg",
       featured: true,
