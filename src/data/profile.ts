@@ -244,6 +244,8 @@ export const profile = {
         "Mutual-consent Android and backend project for paired users to share selected live status and telemetry through a self-hosted service.",
       tech: ["Kotlin", "Jetpack Compose", "Node.js", "PostgreSQL", "WebSockets", "Docker"],
       github: "https://github.com/soumya-sitak/friend-monitor",
+      demo: "https://friendmonitor.soumyasitak.dev",
+      cover: "/images/project-friend-monitor.jpg",
       featured: false,
     },
     {
