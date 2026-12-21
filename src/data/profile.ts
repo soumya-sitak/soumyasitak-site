@@ -207,7 +207,7 @@ export const profile = {
       tech: ["Beszel", "Uptime Kuma", "Docker", "Oracle Cloud", "Cloudflare Tunnel"],
       demo: "https://status.soumyasitak.dev/status/home",
       blogSlug: "/blog/centralized-monitoring",
-      cover: "/images/blog-monitoring.png",
+      cover: "/images/project-monitoring.jpg",
       featured: true,
     },
     {
