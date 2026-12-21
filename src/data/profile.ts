@@ -201,13 +201,23 @@ export const profile = {
       featured: true,
     },
     {
+      title: "Centralized Monitoring Hub",
+      description:
+        "Zero-cost, unified monitoring system for servers and apps on Oracle Cloud Free Tier using Beszel, Uptime Kuma, Docker, and Cloudflare Tunnel — with zero exposed ports.",
+      tech: ["Beszel", "Uptime Kuma", "Docker", "Oracle Cloud", "Cloudflare Tunnel"],
+      demo: "https://status.soumyasitak.dev/status/home",
+      blogSlug: "/blog/centralized-monitoring",
+      cover: "/images/blog-monitoring.png",
+      featured: true,
+    },
+    {
       title: "Employee Management System",
       description:
         "Full-stack employee management application with a React frontend, Node.js REST API, and PostgreSQL — packaged with Docker, Kubernetes, Helm, Jenkins CI/CD, and Prometheus/Grafana monitoring.",
       tech: ["React", "Node.js", "PostgreSQL", "Docker", "Kubernetes", "Helm", "Jenkins", "Grafana"],
       github: "https://github.com/soumya-sitak/employee-management-system",
       cover: "/images/project-ems.svg",
-      featured: true,
+      featured: false,
     },
     {
       title: "WhatsApp Ticket Bot",
