@@ -7,7 +7,7 @@ tags: ["wireguard", "vpn", "oracle-cloud", "self-hosted", "dns", "networking", "
 cover: "/images/blog-technitium-dns.jpg"
 ---
 
-I already run my self-hosted **Technitium DNS** server, **Beszel**, and **Uptime Kuma** on an **Oracle Cloud Always Free** VM (`VM.Standard.E2.1.Micro`, 1 OCPU, 1 GB RAM in `ap-hyderabad-1`). Adding a personal **WireGuard VPN** on top of the exact same VM costs **\$0** extra — Oracle includes **10 TB/month** of outbound transfer on Always Free — and lets me use my own ad-blocking DNS everywhere I go.
+I already run my self-hosted [Technitium DNS server](/blog/self-hosted-technitium-dns-oracle-cloud/) on an **Oracle Cloud Always Free** VM (`VM.Standard.E2.1.Micro`, 1 OCPU, 1 GB RAM in `ap-hyderabad-1`). Adding a personal **WireGuard VPN** on top of the exact same VM costs **\$0** extra — Oracle includes **10 TB/month** of outbound transfer on Always Free — and lets me use my own ad-blocking DNS everywhere I go.
 
 Here is the exact setup, the one Oracle Cloud firewall gotcha that trips almost everyone up, and how to make everything survive a reboot.
 
@@ -116,4 +116,4 @@ Scan the QR code in the **WireGuard** mobile app and toggle the tunnel on.
 - **Tunnel handshake:** Run `sudo wg show` on the VM and verify a recent `latest handshake` and increasing transfer bytes.
 - **Public exit IP:** Visit `https://ifconfig.me` on your phone — it should show your Oracle VM's public IP.
 - **Private DNS:** Open Technitium DNS **Query Logs** and browse to any site — you should see queries arriving from `10.8.0.2`.
-- **Reboot safety:** All Docker containers (`beszel`, `beszel-agent`, `uptime-kuma`) use `restart: unless-stopped`, `docker` is enabled on boot, and `wg-quick@wg0` is enabled via `systemd`.
+- **Reboot safety:** `wg-quick@wg0` is enabled via `systemd` and the `iptables` rules are saved with `netfilter-persistent`.
