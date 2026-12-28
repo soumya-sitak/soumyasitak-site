@@ -209,15 +209,6 @@ export const profile = {
       featured: true,
     },
     {
-      title: "Employee Management System",
-      description:
-        "Full-stack employee management application with a React frontend, Node.js REST API, and PostgreSQL — packaged with Docker, Kubernetes, Helm, Jenkins CI/CD, and Prometheus/Grafana monitoring.",
-      tech: ["React", "Node.js", "PostgreSQL", "Docker", "Kubernetes", "Helm", "Jenkins", "Grafana"],
-      github: "https://github.com/soumya-sitak/employee-management-system",
-      cover: "/images/project-ems.svg",
-      featured: false,
-    },
-    {
       title: "WhatsApp Ticket Bot",
       description:
         "Multi-account WhatsApp group bot that turns /raise issue reports into AI-summarized email tickets. Runs isolated Docker services and sessions per WhatsApp account with attachment support and ticket history.",
@@ -236,14 +227,6 @@ export const profile = {
       github: "https://github.com/soumya-sitak/friend-monitor",
       demo: "https://friendmonitor.soumyasitak.dev",
       cover: "/images/project-friend-monitor.jpg",
-      featured: false,
-    },
-    {
-      title: "IP Sweep",
-      description:
-        "Lightweight Bash utility that checks a /24 network range for hosts responding to ICMP ping for authorized network diagnostics.",
-      tech: ["Bash", "Linux", "Networking"],
-      github: "https://github.com/soumya-sitak/ip-sweep",
       featured: false,
     },
   ] as Project[],
