@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+
+const sections = [
+  {
+    title: "Work",
+    badge: "Software",
+    badgeClass: "badge-software",
+    items: [
+      `Building conversational AI platforms and omnichannel messaging journeys (WhatsApp, RCS) as a ${profile.experience[0].role} at ${profile.experience[0].company}.`,
+      "Focusing on reliable REST/webhook integrations, flow design, UAT, and production observability.",
+    ],
+  },
+  {
+    title: "Homelab & Self-Hosting",
+    badge: "Dev Tools",
+    badgeClass: "badge-devtools",
+    items: [
+      "Running encrypted ad-blocking Technitium DNS and a personal WireGuard VPN on Oracle Cloud Always Free.",
+      "Monitoring apps and infrastructure through a unified Beszel + Uptime Kuma hub behind Cloudflare Tunnel.",
+    ],
+  },
+  {
+    title: "Side Projects & Writing",
+    badge: "Life",
+    badgeClass: "badge-life",
+    items: [
+      "Maintaining this Astro digital garden and documenting self-hosting and automation builds.",
+      "Iterating on WhatsApp Ticket Bot, Cleen Street, and small Linux/networking utilities.",
+    ],
+  },
+  {
+    title: "Off the Clock",
+    badge: "Anime",
+    badgeClass: "badge-anime",
+    items: [
+      "Keeping up with seasonal anime and writing notes on slow-burn storytelling.",
+      "Tracking watchlists and schedules on AniList and LiveChart.me.",
+    ],
+  },
+];
+---
+
+<BaseLayout title={`Now — ${profile.name}`} description="What Soumya Sitak Nayak is currently working on, running, and exploring">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
+    <h1 style="margin-bottom: 0.25rem;">Now</h1>
+    <span class="muted mono" style="font-size: 0.84rem;">Updated Dec 2026</span>
+  </div>
+  <p class="muted" style="max-width: 65ch; margin-top: 0;">
+    A snapshot of what I’m focused on right now — inspired by the
+    <a href="https://nownownow.com/about" target="_blank" rel="noreferrer">/now page movement</a>.
+  </p>
+
+  <div class="grid" style="margin-top: 1.5rem;">
+    {sections.map((section) => (
+      <article class="card-static">
+        <span class={`badge ${section.badgeClass}`}>{section.badge}</span>
+        <h3 style="margin-top: 0.7rem;">{section.title}</h3>
+        <ul style="margin: 0.5rem 0 0; padding-left: 1.2rem; color: var(--text-secondary);">
+          {section.items.map((item) => (
+            <li style="margin-bottom: 0.45rem;">{item}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  <section class="cta-banner">
+    <div>
+      <strong style="font-size: 1.02rem;">Want to chat about any of this?</strong>
+      <p class="muted" style="margin: 0.25rem 0 0; font-size: 0.92rem;">
+        Reach out via email, LinkedIn, or try the interactive terminal.
+      </p>
+    </div>
+    <div class="pill-row" style="margin-top: 0;">
+      <a class="btn btn-primary" href="/links">Contact & links</a>
+      <a class="btn" href="/terminal">Open terminal</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,367 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const terminalData = {
+  name: profile.name,
+  handle: profile.handle,
+  tagline: profile.tagline,
+  headline: profile.headline,
+  bio: profile.bio,
+  location: profile.location,
+  email: profile.email,
+  skills: profile.skillGroups,
+  experience: profile.experience,
+  education: profile.education,
+  projects: profile.projects,
+  links: profile.links,
+  posts: posts.map((p) => ({
+    title: p.data.title,
+    date: p.data.pubDate.toISOString().slice(0, 10),
+    category: p.data.category,
+    href: `/blog/${p.id}`,
+  })),
+};
+
+const json = JSON.stringify(terminalData).replace(/</g, "\\u003c");
+const quickCommands = ["help", "whoami", "skills", "projects", "experience", "blog", "contact", "clear"];
+---
+
+<BaseLayout
+  title={`Terminal — ${profile.name}`}
+  description="Interactive browser terminal for exploring Soumya Sitak Nayak's portfolio, resume, and blog."
+>
+  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.75rem;">
+    <h1 style="margin-bottom: 0.25rem;">Terminal</h1>
+    <span class="muted mono" style="font-size: 0.84rem;">simulated shell · safe &amp; client-side</span>
+  </div>
+  <p class="muted" style="max-width: 65ch; margin-top: 0;">
+    A lightweight browser terminal powered by this site’s data. Type <code class="mono">help</code> or tap a command below.
+  </p>
+
+  <div class="pill-row" style="margin: 0.85rem 0 1.25rem;">
+    {quickCommands.map((cmd) => (
+      <button type="button" class="btn btn-sm term-chip" data-cmd={cmd}>{cmd}</button>
+    ))}
+  </div>
+
+  <div class="term-window" id="term-window" role="application" aria-label="Interactive portfolio terminal">
+    <div class="term-bar">
+      <div class="term-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="term-title mono">visitor@{profile.handle}.dev — bash</span>
+      <span class="term-hint mono">Tab · ↑/↓</span>
+    </div>
+
+    <div class="term-output mono" id="term-output" aria-live="polite"></div>
+
+    <form class="term-input-row mono" id="term-form" autocomplete="off">
+      <label class="sr-only" for="term-input">Terminal command</label>
+      <span class="term-prompt">visitor@{profile.handle}.dev:~$</span>
+      <input
+        id="term-input"
+        class="term-input mono"
+        type="text"
+        spellcheck="false"
+        autocapitalize="off"
+        placeholder="type 'help'..."
+        autofocus
+      />
+    </form>
+  </div>
+
+  <script type="application/json" id="term-data" set:html={json} />
+
+  <script is:inline>
+    (() => {
+      const dataEl = document.getElementById("term-data");
+      const output = document.getElementById("term-output");
+      const form = document.getElementById("term-form");
+      const input = document.getElementById("term-input");
+      const win = document.getElementById("term-window");
+      if (!dataEl || !output || !form || !input) return;
+
+      const data = JSON.parse(dataEl.textContent || "{}");
+      const promptText = `visitor@${data.handle}.dev:~$`;
+      const history = [];
+      let historyIndex = -1;
+
+      const files = {
+        "about.txt": () => `${data.name}\n${data.tagline}\nLocation: ${data.location}\n\n${data.headline}\n${data.bio}`,
+        "skills.txt": () => data.skills.map((g) => `[${g.group}]\n  ${g.items.join(", ")}`).join("\n\n"),
+        "experience.txt": () =>
+          data.experience
+            .map((e) => `${e.role} @ ${e.company} (${e.period})\n  ${e.highlights.join("\n  ")}`)
+            .join("\n\n"),
+        "projects.txt": () =>
+          data.projects
+            .map((p, i) => `${i + 1}. ${p.title}\n   ${p.description}\n   Stack: ${p.tech.join(", ")}${p.github ? `\n   GitHub: ${p.github}` : ""}`)
+            .join("\n\n"),
+        "education.txt": () =>
+          data.education
+            .map((e) => `${e.degree}\n  ${e.school} (${e.period})${e.grade ? ` — ${e.grade}` : ""}`)
+            .join("\n\n"),
+        "contact.txt": () =>
+          [`Email: ${data.email}`, ...data.links.map((l) => `${l.label}: ${l.url}`)].join("\n"),
+      };
+
+      const routes = {
+        home: "/",
+        portfolio: "/portfolio",
+        projects: "/portfolio",
+        resume: "/resume",
+        blog: "/blog",
+        now: "/now",
+        resources: "/resources",
+        links: "/links",
+        rss: "/rss.xml",
+      };
+
+      const commandNames = [
+        "help", "whoami", "about", "skills", "experience", "education",
+        "projects", "blog", "links", "contact", "ls", "cat", "open",
+        "now", "resume", "theme", "date", "uname", "history", "clear", "echo",
+      ];
+
+      const scrollBottom = () => {
+        output.scrollTop = output.scrollHeight;
+      };
+
+      const printLine = (text, cls = "") => {
+        const el = document.createElement("div");
+        el.className = "term-line" + (cls ? " " + cls : "");
+        el.textContent = text;
+        output.appendChild(el);
+        scrollBottom();
+      };
+
+      const printLinks = (items) => {
+        const row = document.createElement("div");
+        row.className = "term-links";
+        items.forEach((item) => {
+          const a = document.createElement("a");
+          a.href = item.href;
+          a.textContent = item.label;
+          if (/^https?:/.test(item.href)) {
+            a.target = "_blank";
+            a.rel = "noreferrer";
+          }
+          row.appendChild(a);
+        });
+        output.appendChild(row);
+        scrollBottom();
+      };
+
+      const runCommand = (raw) => {
+        const trimmed = raw.trim();
+        printLine(`${promptText} ${trimmed}`, "term-cmd");
+        if (!trimmed) return;
+
+        history.push(trimmed);
+        historyIndex = history.length;
+
+        const [cmdRaw, ...args] = trimmed.split(/\s+/);
+        const cmd = cmdRaw.toLowerCase();
+        const arg = args.join(" ");
+
+        switch (cmd) {
+          case "help":
+            printLine(
+              [
+                "Available commands:",
+                "  whoami        Short intro",
+                "  about         Headline & bio",
+                "  skills        Technical skills by group",
+                "  experience    Work history",
+                "  education     Academic background",
+                "  projects      Portfolio builds",
+                "  blog          Latest blog posts",
+                "  contact       Email & social links",
+                "  ls            List virtual files",
+                "  cat <file>    Read a file (e.g. cat about.txt)",
+                "  open <page>   Navigate (home, portfolio, resume, blog, now, resources, links)",
+                "  theme         Toggle light / dark mode",
+                "  date          Show current date/time",
+                "  uname         System info",
+                "  history       Command history",
+                "  clear         Clear terminal output",
+              ].join("\n")
+            );
+            break;
+
+          case "whoami":
+            printLine(`${data.name} (${data.handle}) — ${data.location}\n${data.tagline}`);
+            break;
+
+          case "about":
+            printLine(files["about.txt"]());
+            break;
+
+          case "skills":
+            printLine(files["skills.txt"]());
+            break;
+
+          case "experience":
+            printLine(files["experience.txt"]());
+            break;
+
+          case "education":
+            printLine(files["education.txt"]());
+            break;
+
+          case "projects":
+            printLine(files["projects.txt"]());
+            printLinks([{ label: "Open /portfolio ↗", href: "/portfolio" }]);
+            break;
+
+          case "blog":
+            printLine(
+              data.posts.map((p) => `[${p.date}] (${p.category}) ${p.title}`).join("\n")
+            );
+            printLinks(data.posts.slice(0, 3).map((p) => ({ label: p.title, href: p.href })));
+            break;
+
+          case "contact":
+          case "links":
+            printLine(files["contact.txt"]());
+            printLinks([
+              { label: "Open /links", href: "/links" },
+              { label: `mailto:${data.email}`, href: `mailto:${data.email}` },
+            ]);
+            break;
+
+          case "resume":
+            printLine("Opening /resume...");
+            printLinks([{ label: "Go to /resume", href: "/resume" }]);
+            break;
+
+          case "now":
+            printLine("Opening /now...");
+            printLinks([{ label: "Go to /now", href: "/now" }]);
+            break;
+
+          case "ls":
+            printLine(Object.keys(files).join("   "));
+            break;
+
+          case "cat": {
+            const name = arg.trim();
+            if (!name) {
+              printLine("Usage: cat <file>  (try 'ls' to list files)", "term-err");
+            } else if (files[name]) {
+              printLine(files[name]());
+            } else {
+              printLine(`cat: ${name}: No such file`, "term-err");
+            }
+            break;
+          }
+
+          case "open": {
+            const target = arg.trim().toLowerCase().replace(/^\//, "");
+            if (routes[target]) {
+              printLine(`Navigating to ${routes[target]}...`);
+              window.location.href = routes[target];
+            } else {
+              printLine(`Unknown page '${target}'. Try: ${Object.keys(routes).join(", ")}`, "term-err");
+            }
+            break;
+          }
+
+          case "theme": {
+            const btn = document.getElementById("theme-toggle");
+            btn?.click();
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            printLine(`Theme switched to ${isDark ? "dark" : "light"}.`);
+            break;
+          }
+
+          case "date":
+            printLine(new Date().toString());
+            break;
+
+          case "uname":
+            printLine("soumyasitak.dev Astro/7 Cloudflare-Assets web-tty x86_64");
+            break;
+
+          case "echo":
+            printLine(arg);
+            break;
+
+          case "history":
+            printLine(history.map((h, i) => `  ${i + 1}  ${h}`).join("\n"));
+            break;
+
+          case "clear":
+            output.innerHTML = "";
+            break;
+
+          default:
+            printLine(`command not found: ${cmd}. Type 'help' to see available commands.`, "term-err");
+        }
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runCommand(input.value);
+        input.value = "";
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (history.length && historyIndex > 0) {
+            historyIndex--;
+            input.value = history[historyIndex];
+          }
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (historyIndex < history.length - 1) {
+            historyIndex++;
+            input.value = history[historyIndex];
+          } else {
+            historyIndex = history.length;
+            input.value = "";
+          }
+        } else if (e.key === "Tab") {
+          e.preventDefault();
+          const val = input.value.trim().toLowerCase();
+          if (!val) return;
+          if (val.startsWith("cat ")) {
+            const partial = val.slice(4);
+            const match = Object.keys(files).find((f) => f.startsWith(partial));
+            if (match) input.value = `cat ${match}`;
+          } else if (val.startsWith("open ")) {
+            const partial = val.slice(5);
+            const match = Object.keys(routes).find((r) => r.startsWith(partial));
+            if (match) input.value = `open ${match}`;
+          } else {
+            const match = commandNames.find((c) => c.startsWith(val));
+            if (match) input.value = match;
+          }
+        }
+      });
+
+      document.querySelectorAll(".term-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const cmd = chip.getAttribute("data-cmd") || "";
+          runCommand(cmd);
+          input.focus();
+        });
+      });
+
+      win?.addEventListener("click", (e) => {
+        if (e.target.tagName !== "A" && window.getSelection()?.toString() === "") {
+          input.focus();
+        }
+      });
+
+      printLine(`Welcome to ${data.handle}.dev terminal. Type 'help' to get started.`, "term-muted");
+    })();
+  </script>
+</BaseLayout>

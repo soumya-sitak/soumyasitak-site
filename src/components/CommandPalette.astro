@@ -6,6 +6,8 @@ const pages = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "Resume", href: "/resume" },
   { label: "Blog", href: "/blog" },
+  { label: "Now", href: "/now" },
+  { label: "Terminal", href: "/terminal" },
   { label: "Resources", href: "/resources" },
   { label: "Links", href: "/links" },
 ];
@@ -95,7 +97,12 @@ const linkedin = profile.links.find((l) => l.label.startsWith("LinkedIn"));
         if (btn) btn.click();
       } else if (action === "copy-email") {
         const v = el.getAttribute("data-value") || "";
-        if (navigator.clipboard) navigator.clipboard.writeText(v);
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(v).then(
+            () => window.showToast?.("Email copied to clipboard"),
+            () => window.showToast?.(v)
+          );
+        }
       }
     };
 

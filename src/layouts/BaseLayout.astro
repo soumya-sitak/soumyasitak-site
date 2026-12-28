@@ -6,19 +6,30 @@ import CommandPalette from "../components/CommandPalette.astro";
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  type?: "website" | "article";
+  pubDate?: Date;
 }
 
 const {
   title = `${profile.name} — Portfolio & Blog`,
   description = profile.tagline,
+  image = profile.avatar,
+  type = "website",
+  pubDate,
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://soumyasitak.dev";
+const canonicalUrl = new URL(pathname, siteOrigin).toString();
+const ogImageUrl = image.startsWith("http") ? image : new URL(image, siteOrigin).toString();
+
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/resume", label: "Resume" },
   { href: "/blog", label: "Blog" },
+  { href: "/now", label: "Now" },
   { href: "/resources", label: "Resources" },
   { href: "/links", label: "Links" },
 ];
@@ -30,6 +41,21 @@ const navItems = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name} — Blog RSS`} href="/rss.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    {type === "article" && pubDate && (
+      <meta property="article:published_time" content={pubDate.toISOString()} />
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,18 +106,80 @@ const navItems = [
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <div style="display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <a
+            id="status-pill"
+            class="status-pill"
+            href="https://status.soumyasitak.dev/status/home"
+            target="_blank"
+            rel="noreferrer"
+            title="View live server status on Uptime Kuma"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">System status</span>
+          </a>
+        </div>
         <span>
           <a href="/portfolio">Portfolio</a> ·
           <a href="/resume">Resume</a> ·
           <a href="/blog">Blog</a> ·
+          <a href="/now">Now</a> ·
+          <a href="/terminal">Terminal</a> ·
           <a href="/resources">Resources</a> ·
-          <a href="/links">Links</a>
+          <a href="/links">Links</a> ·
+          <a href="/rss.xml">RSS</a>
         </span>
       </div>
     </footer>
 
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
     <CommandPalette />
+
+    <script is:inline>
+      window.showToast = (message) => {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      };
+    </script>
+
+    <script is:inline>
+      (async () => {
+        const pill = document.getElementById("status-pill");
+        const text = document.getElementById("status-text");
+        if (!pill || !text) return;
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 3500);
+          const res = await fetch("https://status.soumyasitak.dev/api/status-page/heartbeat/home", {
+            signal: ctrl.signal,
+            mode: "cors",
+          });
+          clearTimeout(timer);
+          if (!res.ok) return;
+          const data = await res.json();
+          const lists = Object.values(data.heartbeatList || {});
+          const latest = lists.map((arr) => arr[arr.length - 1]).filter(Boolean);
+          if (!latest.length) return;
+          const allUp = latest.every((h) => h.status === 1);
+          const anyDown = latest.some((h) => h.status === 0);
+          pill.classList.toggle("is-up", allUp);
+          pill.classList.toggle("is-down", anyDown);
+          text.textContent = allUp
+            ? "All systems operational"
+            : anyDown
+              ? "Service degraded"
+              : "Checking status";
+        } catch {
+          // Leave default label linking to status page if CORS blocks cross-origin fetch
+        }
+      })();
+    </script>
 
     <script is:inline>
       document.addEventListener("pointermove", (e) => {

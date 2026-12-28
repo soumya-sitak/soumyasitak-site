@@ -7,21 +7,45 @@ export async function getStaticPaths() {
   const posts = (await getCollection("blog")).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
-  return posts.map((post, index) => ({
-    params: { slug: post.id },
-    props: {
-      post,
-      prevPost: index < posts.length - 1 ? posts[index + 1] : null,
-      nextPost: index > 0 ? posts[index - 1] : null,
-    },
-  }));
+  return posts.map((post, index) => {
+    const related = posts
+      .filter((other) => other.id !== post.id)
+      .map((other) => ({
+        post: other,
+        score: other.data.tags.filter((t) => post.data.tags.includes(t)).length,
+      }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score || b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf())
+      .slice(0, 2)
+      .map((item) => item.post);
+
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+        nextPost: index > 0 ? posts[index - 1] : null,
+        related,
+      },
+    };
+  });
 }
 
-const { post, prevPost, nextPost } = Astro.props;
-const { Content } = await render(post);
+const { post, prevPost, nextPost, related } = Astro.props;
+const { Content, headings } = await render(post);
+
+const wordCount = (post.body ?? "").trim().split(/\s+/).filter(Boolean).length;
+const readingTime = Math.max(1, Math.round(wordCount / 200));
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<BaseLayout title={`${post.data.title} — ${profile.name}`} description={post.data.description}>
+<BaseLayout
+  title={`${post.data.title} — ${profile.name}`}
+  description={post.data.description}
+  image={post.data.cover}
+  type="article"
+  pubDate={post.data.pubDate}
+>
   <article>
     <div style="margin-bottom: 1.75rem;">
       <a href="/blog" class="muted" style="font-size: 0.88rem; font-weight: 500;">← Back to all posts</a>
@@ -32,6 +56,7 @@ const { Content } = await render(post);
         <span class="muted mono" style="font-size: 0.84rem;">
           {post.data.pubDate.toISOString().slice(0, 10)}
         </span>
+        <span class="muted" style="font-size: 0.84rem;">· {readingTime} min read</span>
       </div>
       <h1 style="margin-top: 0.65rem;">{post.data.title}</h1>
       <p class="muted" style="font-size: 1.06rem; max-width: 65ch;">{post.data.description}</p>
@@ -43,9 +68,41 @@ const { Content } = await render(post);
       </figure>
     )}
 
+    {tocHeadings.length >= 3 && (
+      <details class="toc-box" open>
+        <summary>On this page</summary>
+        <ul class="toc-list">
+          {tocHeadings.map((h) => (
+            <li class={h.depth === 3 ? "toc-sub" : ""}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+
     <div class="prose">
       <Content />
     </div>
+
+    {related.length > 0 && (
+      <section style="margin-top: 2.75rem;">
+        <h2 style="margin-top: 0; font-size: 1.25rem;">Related posts</h2>
+        <div class="grid">
+          {related.map((item) => (
+            <a class="card" href={`/blog/${item.id}`} style="display: block; color: inherit; text-decoration: none;">
+              <span class={`badge badge-${item.data.category.toLowerCase()}`}>
+                {item.data.category}
+              </span>
+              <strong style="display: block; margin-top: 0.5rem;">{item.data.title}</strong>
+              <div class="muted" style="font-size: 0.88rem; margin-top: 0.25rem;">
+                {item.data.description}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     <hr style="border: none; border-top: 1px solid var(--border); margin: 2.75rem 0 1.5rem;" />
 
@@ -68,4 +125,32 @@ const { Content } = await render(post);
       </div>
     </nav>
   </article>
+
+  <script is:inline>
+    document.querySelectorAll(".prose pre").forEach((pre) => {
+      if (pre.parentElement?.classList.contains("code-block-wrap")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "code-block-wrap";
+      pre.parentNode?.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-code-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy code to clipboard");
+      btn.addEventListener("click", async () => {
+        const code = pre.querySelector("code")?.textContent ?? pre.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(code);
+          btn.textContent = "Copied";
+          window.showToast?.("Code copied to clipboard");
+        } catch {
+          btn.textContent = "Failed";
+        }
+        setTimeout(() => (btn.textContent = "Copy"), 1800);
+      });
+      wrap.appendChild(btn);
+    });
+  </script>
 </BaseLayout>

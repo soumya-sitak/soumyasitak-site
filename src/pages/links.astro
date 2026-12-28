@@ -5,11 +5,18 @@ import { profile } from "../data/profile";
 const categories = ["Code & Work", "Writing & Media", "Contact"] as const;
 ---
 
-<BaseLayout title={`Links — ${profile.name}`} description={`All links for ${profile.name}`}>
+<BaseLayout title={`Links — ${profile.name}`} description={`All links and contact options for ${profile.name}`}>
   <h1>All Links</h1>
   <p class="muted">
     Everywhere you can find my work, writing, projects, and contact info.
   </p>
+
+  <div class="pill-row" style="margin: 1rem 0 0.5rem;">
+    <button id="copy-email-btn" class="btn btn-primary" type="button" data-email={profile.email}>
+      Copy email
+    </button>
+    <a class="btn" href={`mailto:${profile.email}`}>Open mail app ↗</a>
+  </div>
 
   {categories.map((cat) => {
     const items = profile.links.filter((l) => l.category === cat);
@@ -39,13 +46,69 @@ const categories = ["Code & Work", "Writing & Media", "Contact"] as const;
   })}
 
   <section>
+    <h2>Send a quick message</h2>
+    <p class="muted" style="margin-top: 0; font-size: 0.94rem;">
+      Fill this in and it opens a pre-addressed email draft in your mail app — no third-party trackers.
+    </p>
+    <form id="contact-form" class="card-static contact-form" data-email={profile.email}>
+      <div class="contact-grid">
+        <label class="field">
+          <span>Your name</span>
+          <input type="text" name="name" placeholder="Alex" required />
+        </label>
+        <label class="field">
+          <span>Subject</span>
+          <input type="text" name="subject" placeholder="Opportunity / Question / Feedback" required />
+        </label>
+      </div>
+      <label class="field">
+        <span>Message</span>
+        <textarea name="message" rows="4" placeholder="Hi Soumya, I saw your portfolio and..." required></textarea>
+      </label>
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" type="submit">Compose email</button>
+        <span class="muted" style="font-size: 0.84rem;">Direct: {profile.email}</span>
+      </div>
+    </form>
+  </section>
+
+  <section>
     <h2>Explore This Site</h2>
     <div class="pill-row">
       <a class="btn" href="/">Home</a>
       <a class="btn" href="/portfolio">Portfolio</a>
       <a class="btn" href="/resume">Resume</a>
       <a class="btn" href="/blog">Blog</a>
+      <a class="btn" href="/now">Now</a>
+      <a class="btn" href="/terminal">Terminal</a>
       <a class="btn" href="/resources">Resources</a>
     </div>
   </section>
+
+  <script is:inline>
+    const copyBtn = document.getElementById("copy-email-btn");
+    copyBtn?.addEventListener("click", async () => {
+      const email = copyBtn.getAttribute("data-email") || "";
+      try {
+        await navigator.clipboard.writeText(email);
+        window.showToast?.("Email copied to clipboard");
+      } catch {
+        window.showToast?.(email);
+      }
+    });
+
+    const form = document.getElementById("contact-form");
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const email = form.getAttribute("data-email") || "";
+      const name = String(fd.get("name") || "").trim();
+      const subject = String(fd.get("subject") || "").trim();
+      const message = String(fd.get("message") || "").trim();
+      const body = `${message}\n\n— ${name}`;
+      const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = href;
+      window.showToast?.("Opening your email app...");
+    });
+  </script>
 </BaseLayout>

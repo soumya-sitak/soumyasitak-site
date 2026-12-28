@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+---
+
+<BaseLayout title={`Page Not Found — ${profile.name}`} description="The page you requested could not be found.">
+  <section class="not-found">
+    <span class="badge badge-software">404</span>
+    <h1 style="margin-top: 0.9rem;">This page wandered off.</h1>
+    <p class="muted" style="max-width: 52ch; font-size: 1.02rem;">
+      The URL doesn’t exist or may have moved. You can head back home, search with
+      <span class="kbd" style="margin: 0 0.15rem;">Ctrl K</span>, or try one of the links below.
+    </p>
+    <div class="pill-row" style="margin-top: 1.4rem;">
+      <a class="btn btn-primary" href="/">Go home</a>
+      <a class="btn" href="/portfolio">Portfolio</a>
+      <a class="btn" href="/blog">Blog</a>
+      <a class="btn" href="/resume">Resume</a>
+      <a class="btn" href="/terminal">Terminal</a>
+    </div>
+  </section>
+</BaseLayout>

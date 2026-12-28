@@ -18,6 +18,13 @@ import { profile } from "../data/profile";
 
   <div class="pill-row" style="margin-top: 0.9rem; font-size: 0.9rem;">
     <a class="pill" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <button
+      type="button"
+      class="pill pill-btn no-print"
+      onclick={`navigator.clipboard?.writeText('${profile.email}').then(() => window.showToast?.('Email copied to clipboard'))`}
+    >
+      Copy email
+    </button>
     <a class="pill" href="https://www.linkedin.com/in/soumyasitak/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
     <a class="pill" href="https://github.com/soumya-sitak" target="_blank" rel="noreferrer">GitHub ↗</a>
     <a class="pill" href="/portfolio">Portfolio</a>
