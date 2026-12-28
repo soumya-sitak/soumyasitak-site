@@ -42,9 +42,31 @@ const coreStack = [
   "SIP / WebRTC / RTP",
   "Kibana & Grafana",
 ];
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://soumyasitak.dev";
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.handle,
+  url: siteOrigin,
+  image: new URL(profile.avatar, siteOrigin).toString(),
+  jobTitle: profile.experience[0]?.role ?? "Software Engineer",
+  worksFor: profile.experience[0]
+    ? { "@type": "Organization", name: profile.experience[0].company }
+    : undefined,
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+  email: `mailto:${profile.email}`,
+  sameAs: profile.links.filter((l) => l.url.startsWith("http")).map((l) => l.url),
+};
 ---
 
-<BaseLayout title={`${profile.name} — Portfolio, Resume & Blog`} description={profile.tagline}>
+<BaseLayout
+  title={`${profile.name} — Portfolio, Resume & Blog`}
+  description={profile.tagline}
+  imageAlt={profile.name}
+  jsonLd={personJsonLd}
+>
   <section class="hero">
     <div>
       <div class="hero-id">

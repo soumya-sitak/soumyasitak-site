@@ -1,9 +1,33 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile } from "../data/profile";
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://soumyasitak.dev";
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.handle,
+  url: new URL("/resume/", siteOrigin).toString(),
+  image: new URL(profile.avatar, siteOrigin).toString(),
+  jobTitle: profile.experience[0]?.role ?? "Software Engineer",
+  worksFor: profile.experience[0]
+    ? { "@type": "Organization", name: profile.experience[0].company }
+    : undefined,
+  alumniOf: profile.education[0]
+    ? { "@type": "CollegeOrUniversity", name: profile.education[0].school }
+    : undefined,
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+  email: `mailto:${profile.email}`,
+  sameAs: profile.links.filter((l) => l.url.startsWith("http")).map((l) => l.url),
+};
 ---
 
-<BaseLayout title={`Resume — ${profile.name}`} description={`Resume of ${profile.name}`}>
+<BaseLayout
+  title={`Resume — ${profile.name}`}
+  description={`Resume of ${profile.name}`}
+  imageAlt={profile.name}
+  jsonLd={personJsonLd}
+>
   <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
     <div>
       <h1 style="margin-bottom: 0.25rem;">{profile.name}</h1>
