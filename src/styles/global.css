@@ -1496,3 +1496,24 @@ h3 {
   .term-hint { display: none; }
   .term-input-row { flex-wrap: wrap; }
 }
+
+/* Balanced centered blog article layout */
+.post-article {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.post-article .prose,
+.post-article .toc-box {
+  max-width: 100%;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin: 1.75rem 0;
+  box-shadow: var(--shadow-sm);
+}
